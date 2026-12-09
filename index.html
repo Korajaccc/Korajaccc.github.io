@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="hr"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Antonio Korajac · Videograf</title>
+<meta name="description" content="Videograf iz Zagreba. Snimam i vodim sadržaj za klubove, teretane, restorane i turizam.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{-webkit-font-smoothing:antialiased}
+a{color:inherit}
+.mjesta ul{list-style:none;display:flex;flex-wrap:wrap;gap:8px}
+.mjesta li{padding:8px 14px;border-radius:999px;font-size:14px}
+.hero,.brendovi,.mjesta,.radovi,.omeni,.ponuda,.kontakt{max-width:1120px;margin:0 auto;padding:0 22px}
+.gumbi{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.gumb{display:inline-block;text-decoration:none;padding:14px 22px;border-radius:999px;font-weight:600;font-size:15px}
+.okvir{position:relative;aspect-ratio:9/16;overflow:hidden;cursor:pointer}
+.okvir video{width:100%;height:100%;object-fit:cover;display:block}
+.zvuk{position:absolute;right:10px;bottom:10px;border:0;border-radius:999px;width:34px;height:34px;font-size:15px;background:rgba(0,0,0,.45);color:#fff;pointer-events:none}
+figcaption{display:flex;flex-direction:column;gap:2px;margin-top:10px}
+figcaption a{text-decoration:none}
+.brend{font-weight:700;font-size:16px}
+.opis{font-size:14px;opacity:.65}
+.handle{font-size:13px;opacity:.8}
+.handle:hover,.brend:hover{text-decoration:underline}
+.nacrt{border:1.5px dashed currentColor;opacity:.55;padding:18px;border-radius:12px;font-size:14px;line-height:1.5}
+.paketi{display:grid;grid-template-columns:1fr;gap:14px;margin-top:22px}
+.paket{padding:22px;border-radius:16px}
+.paket h3{font-size:18px;margin-bottom:6px}
+.paket p{font-size:15px;line-height:1.5;opacity:.8}
+.kontakt{text-align:center;padding-bottom:40px}
+.linkovi{margin-top:18px;font-size:15px}
+.linkovi a{text-decoration:none;border-bottom:1px solid currentColor}
+.plutajuci{position:fixed;left:50%;transform:translateX(-50%);bottom:16px;text-decoration:none;padding:13px 26px;border-radius:999px;font-weight:700;font-size:15px;z-index:9;box-shadow:0 6px 24px rgba(0,0,0,.25)}
+footer{text-align:center;font-size:12px;opacity:.5;padding:30px 0 90px}
+@media(min-width:760px){.paketi{grid-template-columns:1fr 1fr}.plutajuci{display:none}}
+
+body{background:#0b0b0b;color:#f4f4f4;font-family:'Inter',system-ui,sans-serif}
+.hero{padding-top:70px;padding-bottom:50px}
+.kicker{text-transform:uppercase;letter-spacing:.18em;font-size:12px;color:#e53935;font-weight:700}
+h1{font-family:'Anton',sans-serif;text-transform:uppercase;font-weight:400;font-size:clamp(64px,17vw,150px);line-height:.92;margin-top:14px;letter-spacing:.01em}
+.podnaslov{font-size:18px;line-height:1.5;margin-top:18px;max-width:30ch;opacity:.85}
+.gumb{border:1px solid #444;color:#f4f4f4}
+.gumb.glavni{background:#e53935;border-color:#e53935;color:#fff}
+.brendovi{padding-top:10px;padding-bottom:40px;border-top:1px solid #222}
+.oznaka{text-transform:uppercase;letter-spacing:.16em;font-size:11px;opacity:.5;margin:24px 0 10px}
+.traka{font-family:'Anton',sans-serif;text-transform:uppercase;font-size:clamp(22px,5.5vw,34px);line-height:1.35}
+.traka a{text-decoration:none}.traka a:hover{color:#e53935}
+.tocka{color:#e53935}
+.mjesta{padding-bottom:30px}.mjesta .oznaka{margin-top:0}
+.mjesta li{border:1px solid #2c2c2c;background:#141414}
+h2{font-family:'Anton',sans-serif;text-transform:uppercase;font-weight:400;font-size:clamp(36px,9vw,64px);margin:30px 0 22px}
+.mreza{display:grid;grid-template-columns:1fr 1fr;gap:16px 12px}
+.okvir{border-radius:14px;background:#1a1a1a}
+.handle{color:#e53935;opacity:1}
+.omeni,.ponuda{padding-top:30px}
+.cilj{font-size:18px;line-height:1.5;max-width:40ch;opacity:.9}
+.paket{background:#161616;border:1px solid #242424}
+.kontakt{padding-top:40px}
+.plutajuci{background:#e53935;color:#fff}
+@media(min-width:760px){.mreza{grid-template-columns:repeat(4,1fr);gap:22px 16px}}
+</style>
+</head><body>
+<header class="hero">
+  <p class="kicker">Videograf · Zagreb</p>
+  <h1>Antonio<br>Korajac</h1>
+  <p class="podnaslov">Snimam i vodim sadržaj za klubove, teretane, restorane i turizam.</p>
+  <div class="gumbi">
+    <a class="gumb glavni" href="https://wa.me/385992039530?text=Pozdrav%2C%20prou%C4%8Dio%20sam%20va%C5%A1u%20stranicu%20i%20zainteresiran%20sam%20za%20ponudu.%20Zainteresiran%20sam%20da%20%C4%8Dujem%20kako%20se%20kre%C4%87u%20ponude%20jednokratnih%20i%20dugoro%C4%8Dnih%20suradnji." target="_blank" rel="noopener">Pošalji upit na WhatsApp</a>
+    <a class="gumb" href="#radovi">Pogledaj radove</a>
+  </div>
+</header>
+
+<section class="brendovi">
+  <p class="oznaka">Snimao sam za</p>
+  <p class="traka"><a href="https://www.instagram.com/clubh2ozagreb/" target="_blank" rel="noopener">Club H2O</a> <span class="tocka">·</span> <a href="https://www.instagram.com/captain.joeee/" target="_blank" rel="noopener">Captain Joe</a> <span class="tocka">·</span> <a href="https://www.instagram.com/coralbeachclub_croatia/" target="_blank" rel="noopener">Coral Beach Club</a> <span class="tocka">·</span> <a href="https://www.instagram.com/glute_fit_gym/" target="_blank" rel="noopener">Glute Fit</a> <span class="tocka">·</span> <a href="https://www.instagram.com/makarana_bar/" target="_blank" rel="noopener">Makarana</a> <span class="tocka">·</span> <a href="https://www.instagram.com/konoba_pupo/" target="_blank" rel="noopener">Konoba Pupo</a></p>
+</section>
+
+<section class="mjesta">
+  <p class="oznaka">Snimao sam u</p>
+  <ul><li>Bangkok, Tajland</li><li>Phuket, Tajland</li><li>Dubrovnik</li><li>Beograd</li><li>Zagreb</li><li>Aerodrom Logatec, Slovenija</li></ul>
+</section>
+
+<section id="radovi" class="radovi">
+  <h2>Radovi</h2>
+  <div class="mreza">
+      <figure class="kartica">
+        <div class="okvir">
+          <video muted loop playsinline preload="none" poster="videi/h2o-otvaranje.jpg" data-src="videi/h2o-otvaranje.mp4"></video>
+          <button class="zvuk" aria-label="Zvuk">🔇</button>
+        </div>
+        <figcaption>
+          <a class="brend" href="https://www.instagram.com/clubh2ozagreb/" target="_blank" rel="noopener">Club H2O</a>
+          <span class="opis">Otvaranje sezone</span>
+          <a class="handle" href="https://www.instagram.com/clubh2ozagreb/" target="_blank" rel="noopener">@clubh2ozagreb</a>
+        </figcaption>
+      </figure>
+      <figure class="kartica">
+        <div class="okvir">
+          <video muted loop playsinline preload="none" poster="videi/joe.jpg" data-src="videi/joe.mp4"></video>
+          <button class="zvuk" aria-label="Zvuk">🔇</button>
+        </div>
+        <figcaption>
+          <a class="brend" href="https://www.instagram.com/captain.joeee/" target="_blank" rel="noopener">Captain Joe</a>
+          <span class="opis">Dubrovnik s mora</span>
+          <a class="handle" href="https://www.instagram.com/captain.joeee/" target="_blank" rel="noopener">@captain.joeee</a>
+        </figcaption>
+      </figure>
+      <figure class="kartica">
+        <div class="okvir">
+          <video muted loop playsinline preload="none" poster="videi/coral.jpg" data-src="videi/coral.mp4"></video>
+          <button class="zvuk" aria-label="Zvuk">🔇</button>
+        </div>
+        <figcaption>
+          <a class="brend" href="https://www.instagram.com/coralbeachclub_croatia/" target="_blank" rel="noopener">Coral Beach Club</a>
+          <span class="opis">Dan na plaži</span>
+          <a class="handle" href="https://www.instagram.com/coralbeachclub_croatia/" target="_blank" rel="noopener">@coralbeachclub_croatia</a>
+        </figcaption>
+      </figure>
+      <figure class="kartica">
+        <div class="okvir">
+          <video muted loop playsinline preload="none" poster="videi/grupni-trening.jpg" data-src="videi/grupni-trening.mp4"></video>
+          <button class="zvuk" aria-label="Zvuk">🔇</button>
+        </div>
+        <figcaption>
+          <a class="brend" href="https://www.instagram.com/glute_fit_gym/" target="_blank" rel="noopener">Glute Fit</a>
+          <span class="opis">Grupni trening</span>
+          <a class="handle" href="https://www.instagram.com/glute_fit_gym/" target="_blank" rel="noopener">@glute_fit_gym</a>
+        </figcaption>
+      </figure>
+      <figure class="kartica">
+        <div class="okvir">
+          <video muted loop playsinline preload="none" poster="videi/pupo-brod.jpg" data-src="videi/pupo-brod.mp4"></video>
+          <button class="zvuk" aria-label="Zvuk">🔇</button>
+        </div>
+        <figcaption>
+          <a class="brend" href="https://www.instagram.com/konoba_pupo/" target="_blank" rel="noopener">Konoba Pupo</a>
+          <span class="opis">Od broda do večere</span>
+          <a class="handle" href="https://www.instagram.com/konoba_pupo/" target="_blank" rel="noopener">@konoba_pupo</a>
+        </figcaption>
+      </figure>
+      <figure class="kartica">
+        <div class="okvir">
+          <video muted loop playsinline preload="none" poster="videi/makarana.jpg" data-src="videi/makarana.mp4"></video>
+          <button class="zvuk" aria-label="Zvuk">🔇</button>
+        </div>
+        <figcaption>
+          <a class="brend" href="https://www.instagram.com/makarana_bar/" target="_blank" rel="noopener">Makarana</a>
+          <span class="opis">Zatvaranje sezone</span>
+          <a class="handle" href="https://www.instagram.com/makarana_bar/" target="_blank" rel="noopener">@makarana_bar</a>
+        </figcaption>
+      </figure>
+      <figure class="kartica">
+        <div class="okvir">
+          <video muted loop playsinline preload="none" poster="videi/bond.jpg" data-src="videi/bond.mp4"></video>
+          <button class="zvuk" aria-label="Zvuk">🔇</button>
+        </div>
+        <figcaption>
+          <a class="brend" href="https://www.instagram.com/captain.joeee/" target="_blank" rel="noopener">Captain Joe</a>
+          <span class="opis">Gliser Bond 007</span>
+          <a class="handle" href="https://www.instagram.com/captain.joeee/" target="_blank" rel="noopener">@captain.joeee</a>
+        </figcaption>
+      </figure>
+      <figure class="kartica">
+        <div class="okvir">
+          <video muted loop playsinline preload="none" poster="videi/h2o-prognoza.jpg" data-src="videi/h2o-prognoza.mp4"></video>
+          <button class="zvuk" aria-label="Zvuk">🔇</button>
+        </div>
+        <figcaption>
+          <a class="brend" href="https://www.instagram.com/clubh2ozagreb/" target="_blank" rel="noopener">Club H2O</a>
+          <span class="opis">Prognoza eventa</span>
+          <a class="handle" href="https://www.instagram.com/clubh2ozagreb/" target="_blank" rel="noopener">@clubh2ozagreb</a>
+        </figcaption>
+      </figure>
+      <figure class="kartica">
+        <div class="okvir">
+          <video muted loop playsinline preload="none" poster="videi/pupo-taverna.jpg" data-src="videi/pupo-taverna.mp4"></video>
+          <button class="zvuk" aria-label="Zvuk">🔇</button>
+        </div>
+        <figcaption>
+          <a class="brend" href="https://www.instagram.com/konoba_pupo/" target="_blank" rel="noopener">Konoba Pupo</a>
+          <span class="opis">Kuhinja</span>
+          <a class="handle" href="https://www.instagram.com/konoba_pupo/" target="_blank" rel="noopener">@konoba_pupo</a>
+        </figcaption>
+      </figure>
+      <figure class="kartica">
+        <div class="okvir">
+          <video muted loop playsinline preload="none" poster="videi/glute-fit.jpg" data-src="videi/glute-fit.mp4"></video>
+          <button class="zvuk" aria-label="Zvuk">🔇</button>
+        </div>
+        <figcaption>
+          <a class="brend" href="https://www.instagram.com/glute_fit_gym/" target="_blank" rel="noopener">Glute Fit</a>
+          <span class="opis">Trening u parku</span>
+          <a class="handle" href="https://www.instagram.com/glute_fit_gym/" target="_blank" rel="noopener">@glute_fit_gym</a>
+        </figcaption>
+      </figure>
+      <figure class="kartica">
+        <div class="okvir">
+          <video muted loop playsinline preload="none" poster="videi/bria.jpg" data-src="videi/bria.mp4"></video>
+          <button class="zvuk" aria-label="Zvuk">🔇</button>
+        </div>
+        <figcaption>
+          <a class="brend" href="https://www.instagram.com/clubh2ozagreb/" target="_blank" rel="noopener">Club H2O</a>
+          <span class="opis">Rezervacije preko aplikacije Bria</span>
+          <a class="handle" href="https://www.instagram.com/clubh2ozagreb/" target="_blank" rel="noopener">@clubh2ozagreb</a>
+        </figcaption>
+      </figure>
+  </div>
+</section>
+
+
+<section class="ponuda">
+  <h2>Suradnja</h2>
+  <p class="cilj">Moj cilj je da vaš sadržaj donese najveći povrat na ulaganje: više gostiju, članova i upita.</p>
+  <div class="paketi">
+    <div class="paket"><h3>Jednokratno</h3><p>Video za event, otvorenje ili kampanju.</p></div>
+    <div class="paket"><h3>Mjesečno</h3><p>Skripte, snimanje, montaža i objave. Cijeli profil na jednom mjestu.</p></div>
+  </div>
+</section>
+
+<section id="kontakt" class="kontakt">
+  <h2>Kontakt</h2>
+  <a class="gumb glavni" href="https://wa.me/385992039530?text=Pozdrav%2C%20prou%C4%8Dio%20sam%20va%C5%A1u%20stranicu%20i%20zainteresiran%20sam%20za%20ponudu.%20Zainteresiran%20sam%20da%20%C4%8Dujem%20kako%20se%20kre%C4%87u%20ponude%20jednokratnih%20i%20dugoro%C4%8Dnih%20suradnji." target="_blank" rel="noopener">WhatsApp</a>
+  <p class="linkovi"><a href="mailto:korajacantonio@gmail.com">korajacantonio@gmail.com</a></p>
+</section>
+
+<a class="plutajuci" href="https://wa.me/385992039530?text=Pozdrav%2C%20prou%C4%8Dio%20sam%20va%C5%A1u%20stranicu%20i%20zainteresiran%20sam%20za%20ponudu.%20Zainteresiran%20sam%20da%20%C4%8Dujem%20kako%20se%20kre%C4%87u%20ponude%20jednokratnih%20i%20dugoro%C4%8Dnih%20suradnji." target="_blank" rel="noopener">Pošalji upit</a>
+<footer>© 2026 Antonio Korajac</footer>
+
+<script>
+const videi = document.querySelectorAll('.kartica video');
+const io = new IntersectionObserver(ul => ul.forEach(x => {
+  const v = x.target;
+  if (x.isIntersecting) { if (!v.src) v.src = v.dataset.src; v.play().catch(()=>{}); }
+  else v.pause();
+}), {threshold: 0.5});
+videi.forEach(v => io.observe(v));
+document.querySelectorAll('.kartica').forEach(k => {
+  const v = k.querySelector('video'), b = k.querySelector('.zvuk');
+  const prebaci = () => {
+    const ukljuci = v.muted;
+    videi.forEach(o => { o.muted = true; o.parentElement.querySelector('.zvuk').textContent = '🔇'; });
+    v.muted = !ukljuci; b.textContent = ukljuci ? '🔊' : '🔇';
+    if (ukljuci) { v.currentTime = 0; v.play(); }
+  };
+  k.querySelector('.okvir').addEventListener('click', prebaci);
+});
+</script>
+</body></html>
