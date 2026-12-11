@@ -25,9 +25,23 @@ figcaption a{text-decoration:none}
 .napomena{font-size:12px;opacity:.5;font-style:italic}
 @keyframes pop{0%{transform:scale(1);box-shadow:0 0 0 0 rgba(229,57,53,.55)}35%{transform:scale(.92)}70%{transform:scale(1.07)}100%{transform:scale(1);box-shadow:0 0 0 12px rgba(229,57,53,0)}}
 .mapa.pop{animation:pop .5s cubic-bezier(.3,1.4,.5,1)}
-@keyframes ulaz{from{opacity:0;transform:translateY(18px) scale(.97)}to{opacity:1;transform:none}}
-.kartica.ulaz{animation:ulaz .55s cubic-bezier(.2,.8,.2,1) both}
-@media(prefers-reduced-motion:reduce){.mapa.pop,.kartica.ulaz{animation:none}}
+@keyframes ulaz{from{opacity:0;transform:translateX(46px)}to{opacity:1;transform:none}}
+.okvir.ulaz{animation:ulaz .55s cubic-bezier(.2,.8,.2,1) backwards}
+@media(prefers-reduced-motion:reduce){.mapa.pop,.okvir.ulaz{animation:none}}
+.vrtuljak{--w:min(68vw,340px);position:relative;margin:0 -22px}
+.mreza{display:flex;gap:6px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain;position:relative;padding:4px calc(50% - var(--w) / 2) 4px}
+.mreza::-webkit-scrollbar{display:none}
+.kartica{flex:0 0 var(--w);scroll-snap-align:center;transform:scale(.88);opacity:.4;transition:transform .45s cubic-bezier(.2,.8,.2,1),opacity .45s}
+.kartica.sredina{transform:none;opacity:1}
+.kartica figcaption{transition:opacity .45s}
+.kartica:not(.sredina) figcaption{opacity:0}
+.strelica{display:none;position:absolute;top:calc(var(--w) * .889 + 4px);transform:translateY(-50%);z-index:2;width:50px;height:50px;border-radius:50%;font-size:30px;line-height:1;cursor:pointer;padding:0 0 4px;transition:background-color .3s,border-color .3s,opacity .3s,transform .3s}
+.strelica.lijevo{left:calc(50% - var(--w) / 2 - 76px)}
+.strelica.desno{right:calc(50% - var(--w) / 2 - 76px)}
+.strelica:disabled{opacity:.2;cursor:default}
+.tockice{display:flex;justify-content:center;gap:8px;margin-top:16px}
+.tockice button{width:8px;height:8px;border-radius:99px;border:0;padding:0;cursor:pointer;transition:width .35s,background-color .35s}
+@media(min-width:760px){.vrtuljak{--w:340px;margin:0}.strelica{display:grid;place-items:center}}
 .handle{font-size:13px;opacity:.8}
 .handle:hover,.brend:hover{text-decoration:underline}
 .nacrt{border:1.5px dashed currentColor;opacity:.55;padding:18px;border-radius:12px;font-size:14px;line-height:1.5}
@@ -60,7 +74,7 @@ footer{text-align:center;font-size:12px;opacity:.5;padding:30px 0 90px}
 body{background:#0b0b0b;color:#f4f4f4;font-family:'Inter',system-ui,sans-serif}
 .hero{padding-top:70px;padding-bottom:50px}
 .kicker{text-transform:uppercase;letter-spacing:.18em;font-size:12px;color:#e53935;font-weight:700}
-h1{font-family:'Anton',sans-serif;text-transform:uppercase;font-weight:400;font-size:clamp(64px,17vw,150px);line-height:.92;margin-top:14px;letter-spacing:.01em}
+h1{font-family:'Anton',sans-serif;text-transform:uppercase;font-weight:400;font-size:clamp(40px,12.2vw,132px);line-height:.95;white-space:nowrap;letter-spacing:.01em}
 .podnaslov{font-size:18px;line-height:1.5;margin-top:18px;max-width:30ch;opacity:.85}
 .gumb{border:1px solid #444;color:#f4f4f4}
 .gumb.glavni{background:#e53935;border-color:#e53935;color:#fff}
@@ -74,7 +88,9 @@ h1{font-family:'Anton',sans-serif;text-transform:uppercase;font-weight:400;font-
 .mjesta{padding-bottom:30px}.mjesta .oznaka{margin-top:0}
 .mjesta li{border:1px solid #2c2c2c;background:#141414}
 h2{font-family:'Anton',sans-serif;text-transform:uppercase;font-weight:400;font-size:clamp(36px,9vw,64px);margin:30px 0 22px}
-.mreza{display:grid;grid-template-columns:1fr 1fr;gap:16px 12px}
+.strelica{border:1px solid #333;background:rgba(12,12,12,.8);color:#f4f4f4}
+.tockice button{background:#3a3a3a}
+.tockice button.akt{width:24px;background:#e53935}
 .okvir{border-radius:14px;background:#1a1a1a}
 .handle{color:#e53935;opacity:1}
 .omeni,.ponuda{padding-top:30px}
@@ -89,21 +105,21 @@ h2{font-family:'Anton',sans-serif;text-transform:uppercase;font-weight:400;font-
   .mapa:hover{border-color:#e53935;transform:translateY(-2px);box-shadow:0 6px 20px rgba(229,57,53,.3)}
   .mapa:not(.aktivna):hover{background:rgba(229,57,53,.14)}
   .gumb:hover{transform:translateY(-2px);border-color:#e53935;box-shadow:0 8px 24px rgba(229,57,53,.3)}
+  .strelica:not(:disabled):hover{background:#e53935;border-color:#e53935;transform:translateY(-50%) scale(1.08)}
 }
 .kontakt{padding-top:40px}
 .plutajuci{background:#e53935;color:#fff}
 .mapa{border:1px solid #333;color:#f4f4f4}
 .mapa.aktivna{background:#e53935;border-color:#e53935;color:#fff}
-@media(min-width:760px){.mreza{grid-template-columns:repeat(4,1fr);gap:22px 16px}}
+
 </style>
 </head><body>
 <header class="hero">
-  <p class="kicker">Videograf · Zagreb</p>
-  <h1>Antonio<br>Korajac</h1>
+  <h1>Antonio Korajac</h1>
   <p class="podnaslov">Strategija, skripte, snimanje, montaža i kompletno vođenje profila za vaš marketing, s fokusom na prepoznatljivost i prodaju.</p>
   <div class="gumbi">
     <a class="gumb glavni" href="https://wa.me/385992039530?text=Pozdrav%2C%20prou%C4%8Dio%20sam%20va%C5%A1u%20stranicu%20i%20zainteresiran%20sam%20za%20ponudu.%20Zainteresiran%20sam%20da%20%C4%8Dujem%20kako%20se%20kre%C4%87u%20ponude%20jednokratnih%20i%20dugoro%C4%8Dnih%20suradnji." target="_blank" rel="noopener">Pošalji upit na WhatsApp</a>
-    <a class="gumb" href="#radovi">Pogledaj radove</a>
+    <a class="gumb" href="#radovi">Portfolio mojih radova 👇</a>
   </div>
 </header>
 
@@ -115,7 +131,9 @@ h2{font-family:'Anton',sans-serif;text-transform:uppercase;font-weight:400;font-
 <section id="radovi" class="radovi">
   <h2>Radovi</h2>
   <div class="mape"><button class="mapa aktivna" data-kat="klubovi">Klubovi i eventi <span>4</span></button><button class="mapa" data-kat="turizam">Turizam i restorani <span>8</span></button><button class="mapa" data-kat="usluge">Usluge i proizvodi <span>3</span></button><button class="mapa" data-kat="fitness">Fitness <span>3</span></button></div>
-  <div class="mreza">
+  <div class="vrtuljak">
+    <button class="strelica lijevo" aria-label="Prethodni video">&#8249;</button>
+    <div class="mreza">
       <figure class="kartica" data-kat="klubovi">
         <div class="okvir">
           <video muted loop playsinline preload="none" poster="videi/h2o-otvaranje.jpg" data-src="videi/h2o-otvaranje.mp4"></video>
@@ -314,7 +332,10 @@ h2{font-family:'Anton',sans-serif;text-transform:uppercase;font-weight:400;font-
           <a class="handle" href="https://www.instagram.com/glute_fit_gym/" target="_blank" rel="noopener">@glute_fit_gym</a>
         </figcaption>
       </figure>
+    </div>
+    <button class="strelica desno" aria-label="Sljedeći video">&#8250;</button>
   </div>
+  <div class="tockice"></div>
 </section>
 
 <section class="omeni"><h2>O meni</h2><p class="cilj">Kameru držim od svoje 17. godine. Počeo sam na YouTubeu, gdje sam dijelio svoje treninge i putovanja, dok kratki videi još nisu bili glavni format.</p><p class="cilj">Prvi plaćeni posao bili su mi ulični intervjui u Zagrebu. Tamo sam naučio što znači biti reprezentativan ispred kamere, zašto je redovitost objava presudna i kako radi tim koji stoji iza svakog videa. Ubrzo sam kupio vlastitu kameru i na istom projektu postao i snimatelj.</p><p class="cilj">Brendovima sam se u početku javljao sam, a s vremenom su se počeli javljati oni meni. Radio sam i kao snimatelj u marketinškoj agenciji, a danas biram s kim radim: samo s brendovima s kojima mogu rasti dugoročno.</p><p class="cilj">Već dvije godine surađujem s klubom H2O, koji je 2024. bio 96. na listi The World’s 100 Best Clubs. Radim i s Bartoni Pools, jednom od najzastupljenijih kompanija za ugradnju bazena u Hrvatskoj, te s vlasnicima teretana poput Bojana Kežmana iz Top G Health &amp; Training Cluba. Trenutačno sam na Tajlandu kao videograf velikih online fitness trenera s Balkana.</p><p class="cilj">Završio sam fizioterapiju u Nizozemskoj i NSCA program za trenere snage i kondicije, zato u fitness sadržaju točno znam o čemu govorimo.</p><p class="cilj">Paralelno gradim vlastiti profil: putovanja, priče iz svijeta i fitness. Kroz njega radim i sponzorske kampanje, pa brend kod mene može dobiti i snimatelja i lice ispred kamere.</p></section>
@@ -339,13 +360,76 @@ h2{font-family:'Anton',sans-serif;text-transform:uppercase;font-weight:400;font-
 <footer>© 2026 Antonio Korajac</footer>
 
 <script>
-const videi = document.querySelectorAll('.kartica video');
-const io = new IntersectionObserver(ul => ul.forEach(x => {
-  const v = x.target;
-  if (x.isIntersecting) { if (!v.src) v.src = v.dataset.src; v.play().catch(()=>{}); }
-  else v.pause();
-}), {threshold: 0.5});
-videi.forEach(v => io.observe(v));
+// RADOVI: vrtuljak, jedan veliki video na sredini, susjedi lijevo i desno
+const mreza = document.querySelector('.mreza');
+const kartice = [...document.querySelectorAll('.kartica')];
+const tockice = document.querySelector('.tockice');
+const lijevo = document.querySelector('.strelica.lijevo'), desno = document.querySelector('.strelica.desno');
+let vidljivo = false, aktivna = null, cekaV = false;
+const vidljive = () => kartice.filter(k => !k.hidden);
+function utisaj(k) { k.querySelector('video').muted = true; k.querySelector('.zvuk').textContent = '🔇'; }
+function pokreni() {
+  if (!aktivna) return;
+  const v = aktivna.querySelector('video');
+  if (vidljivo) { if (!v.src) v.src = v.dataset.src; v.play().catch(() => {}); } else v.pause();
+}
+function postaviAktivnu(k) {
+  if (k !== aktivna) {
+    if (aktivna) { aktivna.classList.remove('sredina'); aktivna.querySelector('video').pause(); utisaj(aktivna); }
+    aktivna = k;
+    if (k) k.classList.add('sredina');
+    const sve = vidljive(), i = sve.indexOf(k);
+    [...tockice.children].forEach((t, j) => t.classList.toggle('akt', j === i));
+    lijevo.disabled = i <= 0; desno.disabled = i >= sve.length - 1;
+  }
+  pokreni();
+}
+function najbliza() {
+  const c = mreza.scrollLeft + mreza.clientWidth / 2;
+  let naj = null, d = Infinity;
+  vidljive().forEach(k => { const m = Math.abs(k.offsetLeft + k.offsetWidth / 2 - c); if (m < d) { d = m; naj = k; } });
+  return naj;
+}
+function idiNa(k) { mreza.scrollTo({left: k.offsetLeft + k.offsetWidth / 2 - mreza.clientWidth / 2, behavior: 'smooth'}); }
+function pomak(smjer) { const sve = vidljive(), k = sve[sve.indexOf(aktivna) + smjer]; if (k) idiNa(k); }
+function napraviTockice() {
+  tockice.innerHTML = '';
+  vidljive().forEach((k, i) => {
+    const b = document.createElement('button'); b.setAttribute('aria-label', 'Video ' + (i + 1));
+    b.addEventListener('click', () => idiNa(k)); tockice.appendChild(b);
+  });
+}
+mreza.addEventListener('scroll', () => {
+  if (!cekaV) { cekaV = true; requestAnimationFrame(() => { cekaV = false; postaviAktivnu(najbliza()); }); }
+}, {passive: true});
+lijevo.addEventListener('click', () => pomak(-1));
+desno.addEventListener('click', () => pomak(1));
+new IntersectionObserver(ul => { vidljivo = ul[0].isIntersecting; pokreni(); }, {threshold: 0.35}).observe(mreza);
+kartice.forEach(k => {
+  const v = k.querySelector('video'), b = k.querySelector('.zvuk');
+  k.querySelector('.okvir').addEventListener('click', () => {
+    if (k !== aktivna) { idiNa(k); return; }
+    const ukljuci = v.muted;
+    kartice.forEach(utisaj);
+    v.muted = !ukljuci; b.textContent = ukljuci ? '🔊' : '🔇';
+    if (ukljuci) { v.currentTime = 0; v.play().catch(() => {}); }
+  });
+});
+document.querySelectorAll('.mapa').forEach(g => g.addEventListener('click', () => {
+  document.querySelectorAll('.mapa').forEach(o => o.classList.toggle('aktivna', o === g));
+  g.classList.remove('pop'); void g.offsetWidth; g.classList.add('pop');
+  if (aktivna) { aktivna.classList.remove('sredina'); aktivna.querySelector('video').pause(); utisaj(aktivna); aktivna = null; }
+  kartice.forEach(k => { k.hidden = k.dataset.kat !== g.dataset.kat; });
+  napraviTockice();
+  mreza.scrollTo({left: 0, behavior: 'instant'});
+  postaviAktivnu(vidljive()[0]);
+  vidljive().forEach((k, i) => {
+    const o = k.querySelector('.okvir');
+    o.classList.remove('ulaz'); void o.offsetWidth; o.style.animationDelay = (i * 70) + 'ms'; o.classList.add('ulaz');
+  });
+}));
+napraviTockice();
+postaviAktivnu(vidljive()[0]);
 // prozorčići suradnje: na mobitelu se pali onaj koji je na sredini ekrana, na računalu onaj preko kojeg je miš (CSS :hover)
 const paketi = [...document.querySelectorAll('.paket')];
 let ceka = false;
@@ -362,30 +446,5 @@ if (!matchMedia('(hover: hover)').matches) {
   addEventListener('resize', osvijetli);
   osvijetli();
 }
-document.querySelectorAll('.mapa').forEach(g => g.addEventListener('click', () => {
-  document.querySelectorAll('.mapa').forEach(o => o.classList.toggle('aktivna', o === g));
-  g.classList.remove('pop'); void g.offsetWidth; g.classList.add('pop');
-  document.querySelectorAll('.kartica').forEach(k => {
-    const skrij = k.dataset.kat !== g.dataset.kat;
-    k.hidden = skrij;
-    if (skrij) { const v = k.querySelector('video'); v.pause(); v.muted = true; k.querySelector('.zvuk').textContent = '🔇'; }
-  });
-  let i = 0;
-  document.querySelectorAll('.kartica:not([hidden])').forEach(k => {
-    k.classList.remove('ulaz'); void k.offsetWidth;
-    k.style.animationDelay = (i++ * 70) + 'ms'; k.classList.add('ulaz');
-  });
-  const m = document.querySelector('.mreza'); if (m.scrollLeft) m.scrollLeft = 0;
-}));
-document.querySelectorAll('.kartica').forEach(k => {
-  const v = k.querySelector('video'), b = k.querySelector('.zvuk');
-  const prebaci = () => {
-    const ukljuci = v.muted;
-    videi.forEach(o => { o.muted = true; o.parentElement.querySelector('.zvuk').textContent = '🔇'; });
-    v.muted = !ukljuci; b.textContent = ukljuci ? '🔊' : '🔇';
-    if (ukljuci) { v.currentTime = 0; v.play(); }
-  };
-  k.querySelector('.okvir').addEventListener('click', prebaci);
-});
 </script>
 </body></html>
