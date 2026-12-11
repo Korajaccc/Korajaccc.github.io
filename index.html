@@ -2,7 +2,7 @@
 <html lang="hr"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Antonio Korajac · Videograf</title>
-<meta name="description" content="Videograf iz Zagreba. Snimam i vodim sadržaj za klubove, teretane, restorane i turizam.">
+<meta name="description" content="Antonio Korajac, videograf. Strategija, skripte, snimanje, montaža i kompletno vođenje profila za vaš marketing, s fokusom na prepoznatljivost i prodaju.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
@@ -22,13 +22,19 @@ figcaption{display:flex;flex-direction:column;gap:2px;margin-top:10px}
 figcaption a{text-decoration:none}
 .brend{font-weight:700;font-size:16px}
 .opis{font-size:14px;opacity:.65}
+.napomena{font-size:12px;opacity:.5;font-style:italic}
+@keyframes pop{0%{transform:scale(1);box-shadow:0 0 0 0 rgba(229,57,53,.55)}35%{transform:scale(.92)}70%{transform:scale(1.07)}100%{transform:scale(1);box-shadow:0 0 0 12px rgba(229,57,53,0)}}
+.mapa.pop{animation:pop .5s cubic-bezier(.3,1.4,.5,1)}
+@keyframes ulaz{from{opacity:0;transform:translateY(18px) scale(.97)}to{opacity:1;transform:none}}
+.kartica.ulaz{animation:ulaz .55s cubic-bezier(.2,.8,.2,1) both}
+@media(prefers-reduced-motion:reduce){.mapa.pop,.kartica.ulaz{animation:none}}
 .handle{font-size:13px;opacity:.8}
 .handle:hover,.brend:hover{text-decoration:underline}
 .nacrt{border:1.5px dashed currentColor;opacity:.55;padding:18px;border-radius:12px;font-size:14px;line-height:1.5}
 .paketi{display:grid;grid-template-columns:1fr;gap:14px;margin-top:22px}
 .paket{padding:22px;border-radius:16px}
 .paket h3{font-size:18px;margin-bottom:6px}
-.paket p{font-size:15px;line-height:1.5;opacity:.8}
+.paket p{font-size:15px;line-height:1.5;opacity:.85}
 .kontakt{text-align:center;padding-bottom:40px}
 .omeni .cilj+.cilj{margin-top:14px}
 .poziv{font-size:18px;line-height:1.5;max-width:32ch;margin:0 auto 22px}
@@ -43,7 +49,10 @@ figcaption a{text-decoration:none}
 footer{text-align:center;font-size:12px;opacity:.5;padding:30px 0 90px}
 .paket{transition:border-color .6s,box-shadow .6s,background-color .6s,transform .6s}
 .paket h3{transition:color .6s}
-.traka a{display:inline-block;transition:color .35s,transform .35s,text-shadow .35s}
+.brend-lista{list-style:none;display:grid;grid-template-columns:1fr;column-gap:32px}
+.brend-lista a{display:flex;align-items:baseline;gap:14px;padding:11px 0;text-decoration:none}
+.brend-lista .ime{display:inline-block;transition:color .35s,transform .35s,text-shadow .35s}
+@media(min-width:760px){.brend-lista{grid-template-columns:repeat(3,1fr)}}
 .mapa{transition:background-color .3s,border-color .3s,color .3s,transform .3s,box-shadow .3s}
 .gumb{transition:transform .3s,box-shadow .3s,border-color .3s}
 @media(min-width:760px){.paketi{grid-template-columns:repeat(3,1fr)}.plutajuci{display:none}}
@@ -57,8 +66,10 @@ h1{font-family:'Anton',sans-serif;text-transform:uppercase;font-weight:400;font-
 .gumb.glavni{background:#e53935;border-color:#e53935;color:#fff}
 .brendovi{padding-top:10px;padding-bottom:40px;border-top:1px solid #222}
 .oznaka{text-transform:uppercase;letter-spacing:.16em;font-size:11px;opacity:.5;margin:24px 0 10px}
-.traka{font-family:'Anton',sans-serif;text-transform:uppercase;font-size:clamp(22px,5.5vw,34px);line-height:1.35}
-.traka a{text-decoration:none}
+.brend-lista li{border-bottom:1px solid #1f1f1f}
+.brend-lista .ime{font-family:'Anton',sans-serif;text-transform:uppercase;font-size:clamp(22px,6vw,28px);line-height:1.1}
+.brend-lista .br{font-size:12px;font-weight:700;letter-spacing:.08em;color:#e53935;min-width:20px}
+.nag{color:#e53935;font-weight:600}
 .tocka{color:#e53935}
 .mjesta{padding-bottom:30px}.mjesta .oznaka{margin-top:0}
 .mjesta li{border:1px solid #2c2c2c;background:#141414}
@@ -74,7 +85,7 @@ h2{font-family:'Anton',sans-serif;text-transform:uppercase;font-weight:400;font-
 @media(hover:hover){
   .paket:hover{border-color:#e53935;background-color:#1c1313;box-shadow:0 0 0 1px #e53935,0 12px 44px rgba(229,57,53,.28);transform:translateY(-3px)}
   .paket:hover h3{color:#e53935}
-  .traka a:hover{color:#e53935;transform:translateY(-4px);text-shadow:0 6px 18px rgba(229,57,53,.45)}
+  .brend-lista a:hover .ime{color:#e53935;transform:translateY(-4px);text-shadow:0 6px 18px rgba(229,57,53,.45)}
   .mapa:hover{border-color:#e53935;transform:translateY(-2px);box-shadow:0 6px 20px rgba(229,57,53,.3)}
   .mapa:not(.aktivna):hover{background:rgba(229,57,53,.14)}
   .gumb:hover{transform:translateY(-2px);border-color:#e53935;box-shadow:0 8px 24px rgba(229,57,53,.3)}
@@ -89,7 +100,7 @@ h2{font-family:'Anton',sans-serif;text-transform:uppercase;font-weight:400;font-
 <header class="hero">
   <p class="kicker">Videograf · Zagreb</p>
   <h1>Antonio<br>Korajac</h1>
-  <p class="podnaslov">Snimam i vodim sadržaj za klubove, teretane, restorane i turizam.</p>
+  <p class="podnaslov">Strategija, skripte, snimanje, montaža i kompletno vođenje profila za vaš marketing, s fokusom na prepoznatljivost i prodaju.</p>
   <div class="gumbi">
     <a class="gumb glavni" href="https://wa.me/385992039530?text=Pozdrav%2C%20prou%C4%8Dio%20sam%20va%C5%A1u%20stranicu%20i%20zainteresiran%20sam%20za%20ponudu.%20Zainteresiran%20sam%20da%20%C4%8Dujem%20kako%20se%20kre%C4%87u%20ponude%20jednokratnih%20i%20dugoro%C4%8Dnih%20suradnji." target="_blank" rel="noopener">Pošalji upit na WhatsApp</a>
     <a class="gumb" href="#radovi">Pogledaj radove</a>
@@ -98,7 +109,7 @@ h2{font-family:'Anton',sans-serif;text-transform:uppercase;font-weight:400;font-
 
 <section class="brendovi">
   <p class="oznaka">Snimao sam za</p>
-  <p class="traka"><a href="https://www.instagram.com/clubh2ozagreb/" target="_blank" rel="noopener">Club H2O</a> <span class="tocka">·</span> <a href="https://www.instagram.com/captain.joeee/" target="_blank" rel="noopener">Captain Joe</a> <span class="tocka">·</span> <a href="https://www.instagram.com/coralbeachclub_croatia/" target="_blank" rel="noopener">Coral Beach Club</a> <span class="tocka">·</span> <a href="https://www.instagram.com/glute_fit_gym/" target="_blank" rel="noopener">Glute Fit</a> <span class="tocka">·</span> <a href="https://www.instagram.com/makarana_bar/" target="_blank" rel="noopener">Makarana</a> <span class="tocka">·</span> <a href="https://www.instagram.com/konoba_pupo/" target="_blank" rel="noopener">Konoba Pupo</a> <span class="tocka">·</span> <a href="https://www.instagram.com/bartonipools/" target="_blank" rel="noopener">Bartoni Pools</a> <span class="tocka">·</span> <a href="https://www.instagram.com/topg_healthandtraining_club/" target="_blank" rel="noopener">Top G Health &amp; Training Club</a> <span class="tocka">·</span> <a href="https://www.instagram.com/aminesshotels/" target="_blank" rel="noopener">Aminess hoteli</a></p>
+  <ul class="brend-lista"><li><a href="https://www.instagram.com/clubh2ozagreb/" target="_blank" rel="noopener"><span class="br">01</span><span class="ime">Club H2O</span></a></li><li><a href="https://www.instagram.com/captain.joeee/" target="_blank" rel="noopener"><span class="br">02</span><span class="ime">Captain Joe</span></a></li><li><a href="https://www.instagram.com/coralbeachclub_croatia/" target="_blank" rel="noopener"><span class="br">03</span><span class="ime">Coral Beach Club</span></a></li><li><a href="https://www.instagram.com/glute_fit_gym/" target="_blank" rel="noopener"><span class="br">04</span><span class="ime">Glute Fit</span></a></li><li><a href="https://www.instagram.com/makarana_bar/" target="_blank" rel="noopener"><span class="br">05</span><span class="ime">Makarana</span></a></li><li><a href="https://www.instagram.com/konoba_pupo/" target="_blank" rel="noopener"><span class="br">06</span><span class="ime">Konoba Pupo</span></a></li><li><a href="https://www.instagram.com/bartonipools/" target="_blank" rel="noopener"><span class="br">07</span><span class="ime">Bartoni Pools</span></a></li><li><a href="https://www.instagram.com/topg_healthandtraining_club/" target="_blank" rel="noopener"><span class="br">08</span><span class="ime">Top G Health &amp; Training Club</span></a></li><li><a href="https://www.instagram.com/aminesshotels/" target="_blank" rel="noopener"><span class="br">09</span><span class="ime">Aminess hoteli</span></a></li></ul>
 </section>
 
 <section id="radovi" class="radovi">
@@ -156,7 +167,7 @@ h2{font-family:'Anton',sans-serif;text-transform:uppercase;font-weight:400;font-
         </div>
         <figcaption>
           <a class="brend" href="https://www.instagram.com/aminesshotels/" target="_blank" rel="noopener">Aminess hoteli</a>
-          <span class="opis">Jutro na Braču</span>
+          <span class="opis">Jutro na Braču</span><span class="napomena">Snimio kao vanjski suradnik agencije</span>
           <a class="handle" href="https://www.instagram.com/aminesshotels/" target="_blank" rel="noopener">@aminesshotels</a>
         </figcaption>
       </figure>
@@ -167,7 +178,7 @@ h2{font-family:'Anton',sans-serif;text-transform:uppercase;font-weight:400;font-
         </div>
         <figcaption>
           <a class="brend" href="https://www.instagram.com/aminesshotels/" target="_blank" rel="noopener">Aminess hoteli</a>
-          <span class="opis">Skriveni vrt</span>
+          <span class="opis">Skriveni vrt</span><span class="napomena">Snimio kao vanjski suradnik agencije</span>
           <a class="handle" href="https://www.instagram.com/aminesshotels/" target="_blank" rel="noopener">@aminesshotels</a>
         </figcaption>
       </figure>
@@ -178,7 +189,7 @@ h2{font-family:'Anton',sans-serif;text-transform:uppercase;font-weight:400;font-
         </div>
         <figcaption>
           <a class="brend" href="https://www.instagram.com/aminesshotels/" target="_blank" rel="noopener">Aminess hoteli</a>
-          <span class="opis">Večera</span>
+          <span class="opis">Večera</span><span class="napomena">Snimio kao vanjski suradnik agencije</span>
           <a class="handle" href="https://www.instagram.com/aminesshotels/" target="_blank" rel="noopener">@aminesshotels</a>
         </figcaption>
       </figure>
@@ -311,9 +322,9 @@ h2{font-family:'Anton',sans-serif;text-transform:uppercase;font-weight:400;font-
   <h2>Suradnja</h2>
   <p class="cilj">Moj cilj je razumjeti vaš brend i složiti strategiju koja donosi rezultat koji očekujete, bilo da je to prepoznatljivost brenda, povrat na investiciju ili veći broj upita, u kojem god poslu bili.</p>
   <div class="paketi">
-    <div class="paket"><h3>Godišnje</h3><p>Vodim vaš profil cijelu godinu: strategija, skripte, snimanje, montaža i objave. Najveća posvećenost i najpovoljnija cijena, najbolji izbor ako želite ulagati dugoročno.</p></div>
-    <div class="paket"><h3>Mjesečno</h3><p>Isto vođenje profila, mjesec po mjesec. Dobar početak ako prvo želite vidjeti kako izgleda suradnja sa mnom.</p></div>
-    <div class="paket"><h3>Jednokratno</h3><p>Kratka kampanja, video s vašeg eventa ili promocija određenog događaja ili lokala.</p></div>
+    <div class="paket"><h3>Godišnje</h3><p><b class="nag">Vodim vaš profil cijelu godinu</b>: strategija, skripte, snimanje, montaža i objave. Najveća posvećenost i <b class="nag">najpovoljnija cijena</b>, najbolji izbor ako želite ulagati dugoročno.</p></div>
+    <div class="paket"><h3>Mjesečno</h3><p>Isto vođenje profila, <b class="nag">mjesec po mjesec</b>. Dobar početak ako prvo želite vidjeti kako izgleda suradnja sa mnom.</p></div>
+    <div class="paket"><h3>Jednokratno</h3><p><b class="nag">Kratka kampanja</b>, video s vašeg eventa ili promocija određenog događaja ili lokala.</p></div>
   </div>
 </section>
 
@@ -353,10 +364,16 @@ if (!matchMedia('(hover: hover)').matches) {
 }
 document.querySelectorAll('.mapa').forEach(g => g.addEventListener('click', () => {
   document.querySelectorAll('.mapa').forEach(o => o.classList.toggle('aktivna', o === g));
+  g.classList.remove('pop'); void g.offsetWidth; g.classList.add('pop');
   document.querySelectorAll('.kartica').forEach(k => {
     const skrij = k.dataset.kat !== g.dataset.kat;
     k.hidden = skrij;
     if (skrij) { const v = k.querySelector('video'); v.pause(); v.muted = true; k.querySelector('.zvuk').textContent = '🔇'; }
+  });
+  let i = 0;
+  document.querySelectorAll('.kartica:not([hidden])').forEach(k => {
+    k.classList.remove('ulaz'); void k.offsetWidth;
+    k.style.animationDelay = (i++ * 70) + 'ms'; k.classList.add('ulaz');
   });
   const m = document.querySelector('.mreza'); if (m.scrollLeft) m.scrollLeft = 0;
 }));
