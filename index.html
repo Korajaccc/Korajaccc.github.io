@@ -16,8 +16,14 @@ a{color:inherit}
 .gumbi{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
 .gumb{display:inline-block;text-decoration:none;padding:14px 22px;border-radius:999px;font-weight:600;font-size:15px}
 .okvir{position:relative;aspect-ratio:9/16;overflow:hidden;cursor:pointer}
-.okvir video{width:100%;height:100%;object-fit:cover;display:block}
-.zvuk{position:absolute;right:10px;bottom:10px;border:0;border-radius:999px;width:34px;height:34px;font-size:15px;background:rgba(0,0,0,.45);color:#fff;pointer-events:none}
+.okvir{background-size:cover;background-position:center}
+.okvir video{width:100%;height:100%;object-fit:cover;display:block;opacity:0;transition:opacity .35s}
+.okvir video.ima{opacity:1}
+.zvuk{position:absolute;right:10px;bottom:10px;border:0;border-radius:999px;width:40px;height:40px;font-size:17px;background:rgba(0,0,0,.5);color:#fff;cursor:pointer;z-index:2;transition:transform .2s,background-color .3s}
+.zvuk:active{transform:scale(.9)}
+.kartica:not(.sredina) .zvuk{opacity:0;pointer-events:none}
+.igraj{position:absolute;left:50%;top:50%;width:68px;height:68px;margin:-34px 0 0 -34px;border-radius:50%;display:grid;place-items:center;padding-left:4px;background:rgba(0,0,0,.45);color:#fff;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);opacity:0;transform:scale(.8);transition:opacity .3s,transform .3s;pointer-events:none}
+.kartica.pauza .igraj{opacity:1;transform:none}
 figcaption{display:flex;flex-direction:column;gap:2px;margin-top:10px}
 figcaption a{text-decoration:none}
 .brend{font-weight:700;font-size:16px}
@@ -135,9 +141,10 @@ h2{font-family:'Anton',sans-serif;text-transform:uppercase;font-weight:400;font-
     <button class="strelica lijevo" aria-label="Prethodni video">&#8249;</button>
     <div class="mreza">
       <figure class="kartica" data-kat="klubovi">
-        <div class="okvir">
+        <div class="okvir" style="background-image:url('videi/h2o-otvaranje.jpg')">
           <video muted loop playsinline preload="none" poster="videi/h2o-otvaranje.jpg" data-src="videi/h2o-otvaranje.mp4"></video>
-          <button class="zvuk" aria-label="Zvuk">🔇</button>
+          <span class="igraj" aria-hidden="true"><svg viewBox="0 0 24 24" width="30" height="30"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor"/></svg></span>
+          <button class="zvuk" aria-label="Uključi ili isključi zvuk">🔇</button>
         </div>
         <figcaption>
           <a class="brend" href="https://www.instagram.com/clubh2ozagreb/" target="_blank" rel="noopener">Club H2O</a>
@@ -146,9 +153,10 @@ h2{font-family:'Anton',sans-serif;text-transform:uppercase;font-weight:400;font-
         </figcaption>
       </figure>
       <figure class="kartica" data-kat="klubovi">
-        <div class="okvir">
+        <div class="okvir" style="background-image:url('videi/h2o-prognoza.jpg')">
           <video muted loop playsinline preload="none" poster="videi/h2o-prognoza.jpg" data-src="videi/h2o-prognoza.mp4"></video>
-          <button class="zvuk" aria-label="Zvuk">🔇</button>
+          <span class="igraj" aria-hidden="true"><svg viewBox="0 0 24 24" width="30" height="30"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor"/></svg></span>
+          <button class="zvuk" aria-label="Uključi ili isključi zvuk">🔇</button>
         </div>
         <figcaption>
           <a class="brend" href="https://www.instagram.com/clubh2ozagreb/" target="_blank" rel="noopener">Club H2O</a>
@@ -157,9 +165,10 @@ h2{font-family:'Anton',sans-serif;text-transform:uppercase;font-weight:400;font-
         </figcaption>
       </figure>
       <figure class="kartica" data-kat="klubovi">
-        <div class="okvir">
+        <div class="okvir" style="background-image:url('videi/makarana.jpg')">
           <video muted loop playsinline preload="none" poster="videi/makarana.jpg" data-src="videi/makarana.mp4"></video>
-          <button class="zvuk" aria-label="Zvuk">🔇</button>
+          <span class="igraj" aria-hidden="true"><svg viewBox="0 0 24 24" width="30" height="30"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor"/></svg></span>
+          <button class="zvuk" aria-label="Uključi ili isključi zvuk">🔇</button>
         </div>
         <figcaption>
           <a class="brend" href="https://www.instagram.com/makarana_bar/" target="_blank" rel="noopener">Makarana</a>
@@ -168,9 +177,10 @@ h2{font-family:'Anton',sans-serif;text-transform:uppercase;font-weight:400;font-
         </figcaption>
       </figure>
       <figure class="kartica" data-kat="klubovi">
-        <div class="okvir">
+        <div class="okvir" style="background-image:url('videi/bria.jpg')">
           <video muted loop playsinline preload="none" poster="videi/bria.jpg" data-src="videi/bria.mp4"></video>
-          <button class="zvuk" aria-label="Zvuk">🔇</button>
+          <span class="igraj" aria-hidden="true"><svg viewBox="0 0 24 24" width="30" height="30"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor"/></svg></span>
+          <button class="zvuk" aria-label="Uključi ili isključi zvuk">🔇</button>
         </div>
         <figcaption>
           <a class="brend" href="https://www.instagram.com/clubh2ozagreb/" target="_blank" rel="noopener">Club H2O</a>
@@ -179,9 +189,10 @@ h2{font-family:'Anton',sans-serif;text-transform:uppercase;font-weight:400;font-
         </figcaption>
       </figure>
       <figure class="kartica" data-kat="turizam" hidden>
-        <div class="okvir">
+        <div class="okvir" style="background-image:url('videi/aminess-brac.jpg')">
           <video muted loop playsinline preload="none" poster="videi/aminess-brac.jpg" data-src="videi/aminess-brac.mp4"></video>
-          <button class="zvuk" aria-label="Zvuk">🔇</button>
+          <span class="igraj" aria-hidden="true"><svg viewBox="0 0 24 24" width="30" height="30"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor"/></svg></span>
+          <button class="zvuk" aria-label="Uključi ili isključi zvuk">🔇</button>
         </div>
         <figcaption>
           <a class="brend" href="https://www.instagram.com/aminesshotels/" target="_blank" rel="noopener">Aminess hoteli</a>
@@ -190,9 +201,10 @@ h2{font-family:'Anton',sans-serif;text-transform:uppercase;font-weight:400;font-
         </figcaption>
       </figure>
       <figure class="kartica" data-kat="turizam" hidden>
-        <div class="okvir">
+        <div class="okvir" style="background-image:url('videi/aminess-vrt.jpg')">
           <video muted loop playsinline preload="none" poster="videi/aminess-vrt.jpg" data-src="videi/aminess-vrt.mp4"></video>
-          <button class="zvuk" aria-label="Zvuk">🔇</button>
+          <span class="igraj" aria-hidden="true"><svg viewBox="0 0 24 24" width="30" height="30"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor"/></svg></span>
+          <button class="zvuk" aria-label="Uključi ili isključi zvuk">🔇</button>
         </div>
         <figcaption>
           <a class="brend" href="https://www.instagram.com/aminesshotels/" target="_blank" rel="noopener">Aminess hoteli</a>
@@ -201,9 +213,10 @@ h2{font-family:'Anton',sans-serif;text-transform:uppercase;font-weight:400;font-
         </figcaption>
       </figure>
       <figure class="kartica" data-kat="turizam" hidden>
-        <div class="okvir">
+        <div class="okvir" style="background-image:url('videi/aminess-vecera.jpg')">
           <video muted loop playsinline preload="none" poster="videi/aminess-vecera.jpg" data-src="videi/aminess-vecera.mp4"></video>
-          <button class="zvuk" aria-label="Zvuk">🔇</button>
+          <span class="igraj" aria-hidden="true"><svg viewBox="0 0 24 24" width="30" height="30"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor"/></svg></span>
+          <button class="zvuk" aria-label="Uključi ili isključi zvuk">🔇</button>
         </div>
         <figcaption>
           <a class="brend" href="https://www.instagram.com/aminesshotels/" target="_blank" rel="noopener">Aminess hoteli</a>
@@ -212,9 +225,10 @@ h2{font-family:'Anton',sans-serif;text-transform:uppercase;font-weight:400;font-
         </figcaption>
       </figure>
       <figure class="kartica" data-kat="turizam" hidden>
-        <div class="okvir">
+        <div class="okvir" style="background-image:url('videi/joe.jpg')">
           <video muted loop playsinline preload="none" poster="videi/joe.jpg" data-src="videi/joe.mp4"></video>
-          <button class="zvuk" aria-label="Zvuk">🔇</button>
+          <span class="igraj" aria-hidden="true"><svg viewBox="0 0 24 24" width="30" height="30"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor"/></svg></span>
+          <button class="zvuk" aria-label="Uključi ili isključi zvuk">🔇</button>
         </div>
         <figcaption>
           <a class="brend" href="https://www.instagram.com/captain.joeee/" target="_blank" rel="noopener">Captain Joe</a>
@@ -223,9 +237,10 @@ h2{font-family:'Anton',sans-serif;text-transform:uppercase;font-weight:400;font-
         </figcaption>
       </figure>
       <figure class="kartica" data-kat="turizam" hidden>
-        <div class="okvir">
+        <div class="okvir" style="background-image:url('videi/coral.jpg')">
           <video muted loop playsinline preload="none" poster="videi/coral.jpg" data-src="videi/coral.mp4"></video>
-          <button class="zvuk" aria-label="Zvuk">🔇</button>
+          <span class="igraj" aria-hidden="true"><svg viewBox="0 0 24 24" width="30" height="30"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor"/></svg></span>
+          <button class="zvuk" aria-label="Uključi ili isključi zvuk">🔇</button>
         </div>
         <figcaption>
           <a class="brend" href="https://www.instagram.com/coralbeachclub_croatia/" target="_blank" rel="noopener">Coral Beach Club</a>
@@ -234,9 +249,10 @@ h2{font-family:'Anton',sans-serif;text-transform:uppercase;font-weight:400;font-
         </figcaption>
       </figure>
       <figure class="kartica" data-kat="turizam" hidden>
-        <div class="okvir">
+        <div class="okvir" style="background-image:url('videi/bond.jpg')">
           <video muted loop playsinline preload="none" poster="videi/bond.jpg" data-src="videi/bond.mp4"></video>
-          <button class="zvuk" aria-label="Zvuk">🔇</button>
+          <span class="igraj" aria-hidden="true"><svg viewBox="0 0 24 24" width="30" height="30"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor"/></svg></span>
+          <button class="zvuk" aria-label="Uključi ili isključi zvuk">🔇</button>
         </div>
         <figcaption>
           <a class="brend" href="https://www.instagram.com/captain.joeee/" target="_blank" rel="noopener">Captain Joe</a>
@@ -245,9 +261,10 @@ h2{font-family:'Anton',sans-serif;text-transform:uppercase;font-weight:400;font-
         </figcaption>
       </figure>
       <figure class="kartica" data-kat="turizam" hidden>
-        <div class="okvir">
+        <div class="okvir" style="background-image:url('videi/pupo-brod.jpg')">
           <video muted loop playsinline preload="none" poster="videi/pupo-brod.jpg" data-src="videi/pupo-brod.mp4"></video>
-          <button class="zvuk" aria-label="Zvuk">🔇</button>
+          <span class="igraj" aria-hidden="true"><svg viewBox="0 0 24 24" width="30" height="30"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor"/></svg></span>
+          <button class="zvuk" aria-label="Uključi ili isključi zvuk">🔇</button>
         </div>
         <figcaption>
           <a class="brend" href="https://www.instagram.com/konoba_pupo/" target="_blank" rel="noopener">Konoba Pupo</a>
@@ -256,9 +273,10 @@ h2{font-family:'Anton',sans-serif;text-transform:uppercase;font-weight:400;font-
         </figcaption>
       </figure>
       <figure class="kartica" data-kat="turizam" hidden>
-        <div class="okvir">
+        <div class="okvir" style="background-image:url('videi/pupo-taverna.jpg')">
           <video muted loop playsinline preload="none" poster="videi/pupo-taverna.jpg" data-src="videi/pupo-taverna.mp4"></video>
-          <button class="zvuk" aria-label="Zvuk">🔇</button>
+          <span class="igraj" aria-hidden="true"><svg viewBox="0 0 24 24" width="30" height="30"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor"/></svg></span>
+          <button class="zvuk" aria-label="Uključi ili isključi zvuk">🔇</button>
         </div>
         <figcaption>
           <a class="brend" href="https://www.instagram.com/konoba_pupo/" target="_blank" rel="noopener">Konoba Pupo</a>
@@ -267,9 +285,10 @@ h2{font-family:'Anton',sans-serif;text-transform:uppercase;font-weight:400;font-
         </figcaption>
       </figure>
       <figure class="kartica" data-kat="usluge" hidden>
-        <div class="okvir">
+        <div class="okvir" style="background-image:url('videi/bartoni-rovinj.jpg')">
           <video muted loop playsinline preload="none" poster="videi/bartoni-rovinj.jpg" data-src="videi/bartoni-rovinj.mp4"></video>
-          <button class="zvuk" aria-label="Zvuk">🔇</button>
+          <span class="igraj" aria-hidden="true"><svg viewBox="0 0 24 24" width="30" height="30"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor"/></svg></span>
+          <button class="zvuk" aria-label="Uključi ili isključi zvuk">🔇</button>
         </div>
         <figcaption>
           <a class="brend" href="https://www.instagram.com/bartonipools/" target="_blank" rel="noopener">Bartoni Pools</a>
@@ -278,9 +297,10 @@ h2{font-family:'Anton',sans-serif;text-transform:uppercase;font-weight:400;font-
         </figcaption>
       </figure>
       <figure class="kartica" data-kat="usluge" hidden>
-        <div class="okvir">
+        <div class="okvir" style="background-image:url('videi/bartoni-otocac.jpg')">
           <video muted loop playsinline preload="none" poster="videi/bartoni-otocac.jpg" data-src="videi/bartoni-otocac.mp4"></video>
-          <button class="zvuk" aria-label="Zvuk">🔇</button>
+          <span class="igraj" aria-hidden="true"><svg viewBox="0 0 24 24" width="30" height="30"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor"/></svg></span>
+          <button class="zvuk" aria-label="Uključi ili isključi zvuk">🔇</button>
         </div>
         <figcaption>
           <a class="brend" href="https://www.instagram.com/bartonipools/" target="_blank" rel="noopener">Bartoni Pools</a>
@@ -289,9 +309,10 @@ h2{font-family:'Anton',sans-serif;text-transform:uppercase;font-weight:400;font-
         </figcaption>
       </figure>
       <figure class="kartica" data-kat="usluge" hidden>
-        <div class="okvir">
+        <div class="okvir" style="background-image:url('videi/bartoni-dan.jpg')">
           <video muted loop playsinline preload="none" poster="videi/bartoni-dan.jpg" data-src="videi/bartoni-dan.mp4"></video>
-          <button class="zvuk" aria-label="Zvuk">🔇</button>
+          <span class="igraj" aria-hidden="true"><svg viewBox="0 0 24 24" width="30" height="30"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor"/></svg></span>
+          <button class="zvuk" aria-label="Uključi ili isključi zvuk">🔇</button>
         </div>
         <figcaption>
           <a class="brend" href="https://www.instagram.com/bartonipools/" target="_blank" rel="noopener">Bartoni Pools</a>
@@ -300,9 +321,10 @@ h2{font-family:'Anton',sans-serif;text-transform:uppercase;font-weight:400;font-
         </figcaption>
       </figure>
       <figure class="kartica" data-kat="fitness" hidden>
-        <div class="okvir">
+        <div class="okvir" style="background-image:url('videi/topg-kalorije.jpg')">
           <video muted loop playsinline preload="none" poster="videi/topg-kalorije.jpg" data-src="videi/topg-kalorije.mp4"></video>
-          <button class="zvuk" aria-label="Zvuk">🔇</button>
+          <span class="igraj" aria-hidden="true"><svg viewBox="0 0 24 24" width="30" height="30"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor"/></svg></span>
+          <button class="zvuk" aria-label="Uključi ili isključi zvuk">🔇</button>
         </div>
         <figcaption>
           <a class="brend" href="https://www.instagram.com/topg_healthandtraining_club/" target="_blank" rel="noopener">Top G Health &amp; Training Club</a>
@@ -311,9 +333,10 @@ h2{font-family:'Anton',sans-serif;text-transform:uppercase;font-weight:400;font-
         </figcaption>
       </figure>
       <figure class="kartica" data-kat="fitness" hidden>
-        <div class="okvir">
+        <div class="okvir" style="background-image:url('videi/grupni-trening.jpg')">
           <video muted loop playsinline preload="none" poster="videi/grupni-trening.jpg" data-src="videi/grupni-trening.mp4"></video>
-          <button class="zvuk" aria-label="Zvuk">🔇</button>
+          <span class="igraj" aria-hidden="true"><svg viewBox="0 0 24 24" width="30" height="30"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor"/></svg></span>
+          <button class="zvuk" aria-label="Uključi ili isključi zvuk">🔇</button>
         </div>
         <figcaption>
           <a class="brend" href="https://www.instagram.com/glute_fit_gym/" target="_blank" rel="noopener">Glute Fit</a>
@@ -322,9 +345,10 @@ h2{font-family:'Anton',sans-serif;text-transform:uppercase;font-weight:400;font-
         </figcaption>
       </figure>
       <figure class="kartica" data-kat="fitness" hidden>
-        <div class="okvir">
+        <div class="okvir" style="background-image:url('videi/glute-fit.jpg')">
           <video muted loop playsinline preload="none" poster="videi/glute-fit.jpg" data-src="videi/glute-fit.mp4"></video>
-          <button class="zvuk" aria-label="Zvuk">🔇</button>
+          <span class="igraj" aria-hidden="true"><svg viewBox="0 0 24 24" width="30" height="30"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor"/></svg></span>
+          <button class="zvuk" aria-label="Uključi ili isključi zvuk">🔇</button>
         </div>
         <figcaption>
           <a class="brend" href="https://www.instagram.com/glute_fit_gym/" target="_blank" rel="noopener">Glute Fit</a>
@@ -368,14 +392,24 @@ const lijevo = document.querySelector('.strelica.lijevo'), desno = document.quer
 let vidljivo = false, aktivna = null, cekaV = false;
 const vidljive = () => kartice.filter(k => !k.hidden);
 function utisaj(k) { k.querySelector('video').muted = true; k.querySelector('.zvuk').textContent = '🔇'; }
+function ucitaj(k, kako) {
+  if (!k) return;
+  const v = k.querySelector('video');
+  if (kako === 'auto' || v.preload === 'none') v.preload = kako;
+  if (!v.src) v.src = v.dataset.src;
+}
 function pokreni() {
   if (!aktivna) return;
   const v = aktivna.querySelector('video');
-  if (vidljivo) { if (!v.src) v.src = v.dataset.src; v.play().catch(() => {}); } else v.pause();
+  ucitaj(aktivna, 'auto');
+  if (vidljivo && !aktivna.classList.contains('pauza')) v.play().catch(() => {}); else v.pause();
+  // sljedeći i prethodni video učitavaju se unaprijed, da nema sivog okvira kad se lista
+  const sve = vidljive(), i = sve.indexOf(aktivna);
+  ucitaj(sve[i + 1], 'metadata'); ucitaj(sve[i - 1], 'metadata');
 }
 function postaviAktivnu(k) {
   if (k !== aktivna) {
-    if (aktivna) { aktivna.classList.remove('sredina'); aktivna.querySelector('video').pause(); utisaj(aktivna); }
+    if (aktivna) { aktivna.classList.remove('sredina', 'pauza'); aktivna.querySelector('video').pause(); utisaj(aktivna); }
     aktivna = k;
     if (k) k.classList.add('sredina');
     const sve = vidljive(), i = sve.indexOf(k);
@@ -407,18 +441,29 @@ desno.addEventListener('click', () => pomak(1));
 new IntersectionObserver(ul => { vidljivo = ul[0].isIntersecting; pokreni(); }, {threshold: 0.35}).observe(mreza);
 kartice.forEach(k => {
   const v = k.querySelector('video'), b = k.querySelector('.zvuk');
+  // video se pokaže preko postera tek kad ima sliku; ako je prvi play zakasnio, krene čim se učita
+  ['loadeddata', 'playing'].forEach(ev => v.addEventListener(ev, () => v.classList.add('ima')));
+  v.addEventListener('canplay', () => { if (k === aktivna && vidljivo && v.paused && !k.classList.contains('pauza')) v.play().catch(() => {}); });
+  // dodir na video: pauza ili dalje (susjedni video najprije dođe na sredinu)
   k.querySelector('.okvir').addEventListener('click', () => {
+    if (k !== aktivna) { idiNa(k); return; }
+    if (k.classList.toggle('pauza')) v.pause();
+    else { ucitaj(k, 'auto'); v.play().catch(() => {}); }
+  });
+  // gumb dolje desno: samo zvuk
+  b.addEventListener('click', ev => {
+    ev.stopPropagation();
     if (k !== aktivna) { idiNa(k); return; }
     const ukljuci = v.muted;
     kartice.forEach(utisaj);
     v.muted = !ukljuci; b.textContent = ukljuci ? '🔊' : '🔇';
-    if (ukljuci) { v.currentTime = 0; v.play().catch(() => {}); }
+    if (ukljuci && v.paused) { k.classList.remove('pauza'); v.play().catch(() => {}); }
   });
 });
 document.querySelectorAll('.mapa').forEach(g => g.addEventListener('click', () => {
   document.querySelectorAll('.mapa').forEach(o => o.classList.toggle('aktivna', o === g));
   g.classList.remove('pop'); void g.offsetWidth; g.classList.add('pop');
-  if (aktivna) { aktivna.classList.remove('sredina'); aktivna.querySelector('video').pause(); utisaj(aktivna); aktivna = null; }
+  if (aktivna) { aktivna.classList.remove('sredina', 'pauza'); aktivna.querySelector('video').pause(); utisaj(aktivna); aktivna = null; }
   kartice.forEach(k => { k.hidden = k.dataset.kat !== g.dataset.kat; });
   napraviTockice();
   mreza.scrollTo({left: 0, behavior: 'instant'});
