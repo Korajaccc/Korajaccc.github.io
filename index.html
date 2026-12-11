@@ -41,7 +41,11 @@ figcaption a{text-decoration:none}
 .linkovi a{text-decoration:none;border-bottom:1px solid currentColor}
 .plutajuci{position:fixed;left:50%;transform:translateX(-50%);bottom:16px;text-decoration:none;padding:13px 26px;border-radius:999px;font-weight:700;font-size:15px;z-index:9;box-shadow:0 6px 24px rgba(0,0,0,.25)}
 footer{text-align:center;font-size:12px;opacity:.5;padding:30px 0 90px}
-@media(min-width:760px){.paketi{grid-template-columns:1fr 1fr}.plutajuci{display:none}}
+.paket{transition:border-color .6s,box-shadow .6s,background-color .6s,transform .6s}
+.paket h3{transition:color .6s}
+@media(min-width:760px){.paketi{grid-template-columns:repeat(3,1fr)}.plutajuci{display:none}
+  .paket:nth-child(2){transition-delay:.18s}.paket:nth-child(3){transition-delay:.36s}
+  .paket:nth-child(2) h3{transition-delay:.18s}.paket:nth-child(3) h3{transition-delay:.36s}}
 
 body{background:#0b0b0b;color:#f4f4f4;font-family:'Inter',system-ui,sans-serif}
 .hero{padding-top:70px;padding-bottom:50px}
@@ -64,6 +68,8 @@ h2{font-family:'Anton',sans-serif;text-transform:uppercase;font-weight:400;font-
 .omeni,.ponuda{padding-top:30px}
 .cilj{font-size:18px;line-height:1.5;max-width:40ch;opacity:.9}
 .paket{background:#161616;border:1px solid #242424}
+.paket.upaljen{border-color:#e53935;background-color:#1c1313;box-shadow:0 0 0 1px #e53935,0 12px 44px rgba(229,57,53,.28);transform:translateY(-3px)}
+.paket.upaljen h3{color:#e53935}
 .kontakt{padding-top:40px}
 .plutajuci{background:#e53935;color:#fff}
 .mapa{border:1px solid #333;color:#f4f4f4}
@@ -93,7 +99,7 @@ h2{font-family:'Anton',sans-serif;text-transform:uppercase;font-weight:400;font-
 
 <section id="radovi" class="radovi">
   <h2>Radovi</h2>
-  <div class="mape"><button class="mapa aktivna" data-kat="klubovi">Klubovi i eventi <span>4</span></button><button class="mapa" data-kat="turizam">Turizam i restorani <span>5</span></button><button class="mapa" data-kat="usluge">Usluge i proizvodi <span>1</span></button><button class="mapa" data-kat="fitness">Fitness <span>2</span></button></div>
+  <div class="mape"><button class="mapa aktivna" data-kat="klubovi">Klubovi i eventi <span>4</span></button><button class="mapa" data-kat="turizam">Turizam i restorani <span>8</span></button><button class="mapa" data-kat="usluge">Usluge i proizvodi <span>1</span></button><button class="mapa" data-kat="fitness">Fitness <span>3</span></button></div>
   <div class="mreza">
       <figure class="kartica" data-kat="klubovi">
         <div class="okvir">
@@ -137,6 +143,39 @@ h2{font-family:'Anton',sans-serif;text-transform:uppercase;font-weight:400;font-
           <a class="brend" href="https://www.instagram.com/clubh2ozagreb/" target="_blank" rel="noopener">Club H2O</a>
           <span class="opis">Rezervacije preko aplikacije Bria</span>
           <a class="handle" href="https://www.instagram.com/clubh2ozagreb/" target="_blank" rel="noopener">@clubh2ozagreb</a>
+        </figcaption>
+      </figure>
+      <figure class="kartica" data-kat="turizam" hidden>
+        <div class="okvir">
+          <video muted loop playsinline preload="none" poster="videi/aminess-brac.jpg" data-src="videi/aminess-brac.mp4"></video>
+          <button class="zvuk" aria-label="Zvuk">🔇</button>
+        </div>
+        <figcaption>
+          <a class="brend" href="https://www.instagram.com/aminesshotels/" target="_blank" rel="noopener">Aminess hoteli</a>
+          <span class="opis">Jutro na Braču</span>
+          <a class="handle" href="https://www.instagram.com/aminesshotels/" target="_blank" rel="noopener">@aminesshotels</a>
+        </figcaption>
+      </figure>
+      <figure class="kartica" data-kat="turizam" hidden>
+        <div class="okvir">
+          <video muted loop playsinline preload="none" poster="videi/aminess-vrt.jpg" data-src="videi/aminess-vrt.mp4"></video>
+          <button class="zvuk" aria-label="Zvuk">🔇</button>
+        </div>
+        <figcaption>
+          <a class="brend" href="https://www.instagram.com/aminesshotels/" target="_blank" rel="noopener">Aminess hoteli</a>
+          <span class="opis">Skriveni vrt</span>
+          <a class="handle" href="https://www.instagram.com/aminesshotels/" target="_blank" rel="noopener">@aminesshotels</a>
+        </figcaption>
+      </figure>
+      <figure class="kartica" data-kat="turizam" hidden>
+        <div class="okvir">
+          <video muted loop playsinline preload="none" poster="videi/aminess-vecera.jpg" data-src="videi/aminess-vecera.mp4"></video>
+          <button class="zvuk" aria-label="Zvuk">🔇</button>
+        </div>
+        <figcaption>
+          <a class="brend" href="https://www.instagram.com/aminesshotels/" target="_blank" rel="noopener">Aminess hoteli</a>
+          <span class="opis">Večera</span>
+          <a class="handle" href="https://www.instagram.com/aminesshotels/" target="_blank" rel="noopener">@aminesshotels</a>
         </figcaption>
       </figure>
       <figure class="kartica" data-kat="turizam" hidden>
@@ -207,6 +246,17 @@ h2{font-family:'Anton',sans-serif;text-transform:uppercase;font-weight:400;font-
       </figure>
       <figure class="kartica" data-kat="fitness" hidden>
         <div class="okvir">
+          <video muted loop playsinline preload="none" poster="videi/topg-kalorije.jpg" data-src="videi/topg-kalorije.mp4"></video>
+          <button class="zvuk" aria-label="Zvuk">🔇</button>
+        </div>
+        <figcaption>
+          <a class="brend" href="https://www.instagram.com/topg_healthandtraining_club/" target="_blank" rel="noopener">Top G Health &amp; Training Club</a>
+          <span class="opis">Trening i potrošnja kalorija</span>
+          <a class="handle" href="https://www.instagram.com/topg_healthandtraining_club/" target="_blank" rel="noopener">@topg_healthandtraining_club</a>
+        </figcaption>
+      </figure>
+      <figure class="kartica" data-kat="fitness" hidden>
+        <div class="okvir">
           <video muted loop playsinline preload="none" poster="videi/grupni-trening.jpg" data-src="videi/grupni-trening.mp4"></video>
           <button class="zvuk" aria-label="Zvuk">🔇</button>
         </div>
@@ -230,13 +280,14 @@ h2{font-family:'Anton',sans-serif;text-transform:uppercase;font-weight:400;font-
   </div>
 </section>
 
-<section class="omeni"><h2>O meni</h2><p class="cilj">Kameru držim od svoje 17. godine. Počeo sam na YouTubeu, gdje sam dijelio svoje treninge i putovanja, dok kratki videi još nisu bili glavni format.</p><p class="cilj">Prvi plaćeni posao bili su mi ulični intervjui za jednu kompaniju. Tamo sam naučio kako se govori u kameru, zašto je redovitost objava presudna i kako radi tim koji stoji iza svakog videa. Ubrzo sam kupio vlastitu kameru i prešao iza nje kao njihov snimatelj.</p><p class="cilj">Brendovima sam se u početku javljao sam, a s vremenom su se počeli javljati oni meni. Radio sam kao snimatelj u marketinškoj agenciji i kao vanjski suradnik za Aminess hotele.</p><p class="cilj">Danas biram s kim radim: samo s brendovima s kojima mogu rasti dugoročno. Već dvije godine surađujem s klubom H2O, koji je 2024. bio 96. na listi The World’s 100 Best Clubs, a uz njega s Bartoni Pools i Top G Health &amp; Training Clubom. Trenutačno sam na Tajlandu kao videograf velikih online fitness trenera s Balkana.</p><p class="cilj">Prije svakog projekta proučim brend i ono što želi postići, bilo da je to veća prepoznatljivost ili više prodaje, pa tek onda biram format. Završio sam fizioterapiju u Nizozemskoj i NSCA program za trenere snage i kondicije, zato u fitness sadržaju točno znam o čemu govorimo.</p><p class="cilj">Paralelno gradim vlastiti profil: putovanja, priče iz svijeta i fitness. Kroz njega radim i sponzorske kampanje, pa brend kod mene može dobiti i snimatelja i lice ispred kamere.</p></section>
+<section class="omeni"><h2>O meni</h2><p class="cilj">Kameru držim od svoje 17. godine. Počeo sam na YouTubeu, gdje sam dijelio svoje treninge i putovanja, dok kratki videi još nisu bili glavni format.</p><p class="cilj">Prvi plaćeni posao bili su mi ulični intervjui u Zagrebu. Tamo sam naučio što znači biti reprezentativan ispred kamere, zašto je redovitost objava presudna i kako radi tim koji stoji iza svakog videa. Ubrzo sam kupio vlastitu kameru i na istom projektu postao i snimatelj.</p><p class="cilj">Brendovima sam se u početku javljao sam, a s vremenom su se počeli javljati oni meni. Radio sam i kao snimatelj u marketinškoj agenciji, a danas biram s kim radim: samo s brendovima s kojima mogu rasti dugoročno.</p><p class="cilj">Već dvije godine surađujem s klubom H2O, koji je 2024. bio 96. na listi The World’s 100 Best Clubs. Radim i s Bartoni Pools, jednom od najzastupljenijih kompanija za ugradnju bazena u Hrvatskoj, te s vlasnicima teretana poput Bojana Kežmana iz Top G Health &amp; Training Cluba. Trenutačno sam na Tajlandu kao videograf velikih online fitness trenera s Balkana.</p><p class="cilj">Završio sam fizioterapiju u Nizozemskoj i NSCA program za trenere snage i kondicije, zato u fitness sadržaju točno znam o čemu govorimo.</p><p class="cilj">Paralelno gradim vlastiti profil: putovanja, priče iz svijeta i fitness. Kroz njega radim i sponzorske kampanje, pa brend kod mene može dobiti i snimatelja i lice ispred kamere.</p></section>
 <section class="ponuda">
   <h2>Suradnja</h2>
-  <p class="cilj">Moj cilj je da vaš sadržaj donese najveći povrat na ulaganje: više gostiju, članova i upita.</p>
+  <p class="cilj">Moj cilj je razumjeti vaš brend i složiti strategiju koja donosi rezultat koji očekujete, bilo da je to prepoznatljivost brenda, povrat na investiciju ili veći broj upita, u kojem god poslu bili.</p>
   <div class="paketi">
-    <div class="paket"><h3>Mjesečno</h3><p>Vodim cijeli marketing profila: formate koji prolaze, skripte, snimanje, montažu i objave. Cilj je više prodaje i veća prepoznatljivost.</p></div>
-    <div class="paket"><h3>Jednokratno</h3><p>Projekt bilo gdje u Hrvatskoj ili izvan nje, s kompletnom opremom. Za Captain Joea snimio sam jahte u Dubrovniku, video i fotografije za njegovu ponudu.</p></div>
+    <div class="paket"><h3>Godišnje</h3><p>Vodim vaš profil cijelu godinu: strategija, skripte, snimanje, montaža i objave. Najveća posvećenost i najpovoljnija cijena, najbolji izbor ako želite ulagati dugoročno.</p></div>
+    <div class="paket"><h3>Mjesečno</h3><p>Isto vođenje profila, mjesec po mjesec. Dobar početak ako prvo želite vidjeti kako izgleda suradnja sa mnom.</p></div>
+    <div class="paket"><h3>Jednokratno</h3><p>Kratka kampanja, video s vašeg eventa ili promocija određenog događaja ili lokala.</p></div>
   </div>
 </section>
 
@@ -258,6 +309,20 @@ const io = new IntersectionObserver(ul => ul.forEach(x => {
   else v.pause();
 }), {threshold: 0.5});
 videi.forEach(v => io.observe(v));
+// prozorčići suradnje: na mobitelu se pali onaj koji je na sredini ekrana, na računalu sva tri redom
+const paketi = [...document.querySelectorAll('.paket')];
+let ceka = false;
+function osvijetli() {
+  ceka = false;
+  const c = innerHeight / 2;
+  let naj = null, d = Infinity;
+  paketi.forEach(k => { const r = k.getBoundingClientRect(), m = Math.abs((r.top + r.bottom) / 2 - c);
+    if (m < d) { d = m; naj = r.top; } });
+  paketi.forEach(k => k.classList.toggle('upaljen', d < innerHeight * 0.3 && Math.abs(k.getBoundingClientRect().top - naj) < 2));
+}
+addEventListener('scroll', () => { if (!ceka) { ceka = true; requestAnimationFrame(osvijetli); } }, {passive: true});
+addEventListener('resize', osvijetli);
+osvijetli();
 document.querySelectorAll('.mapa').forEach(g => g.addEventListener('click', () => {
   document.querySelectorAll('.mapa').forEach(o => o.classList.toggle('aktivna', o === g));
   document.querySelectorAll('.kartica').forEach(k => {
