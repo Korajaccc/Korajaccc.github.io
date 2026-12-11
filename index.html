@@ -30,6 +30,12 @@ figcaption a{text-decoration:none}
 .paket h3{font-size:18px;margin-bottom:6px}
 .paket p{font-size:15px;line-height:1.5;opacity:.8}
 .kontakt{text-align:center;padding-bottom:40px}
+.poziv{font-size:18px;line-height:1.5;max-width:32ch;margin:0 auto 22px}
+.kartica[hidden]{display:none}
+.mape{display:flex;flex-wrap:wrap;gap:8px;margin:-6px 0 22px}
+.mape::-webkit-scrollbar{display:none}
+.mapa{flex:0 0 auto;border-radius:999px;padding:10px 16px;font:inherit;font-size:14px;font-weight:600;cursor:pointer;background:none}
+.mapa span{opacity:.5;font-weight:400;margin-left:4px}
 .linkovi{margin-top:18px;font-size:15px}
 .linkovi a{text-decoration:none;border-bottom:1px solid currentColor}
 .plutajuci{position:fixed;left:50%;transform:translateX(-50%);bottom:16px;text-decoration:none;padding:13px 26px;border-radius:999px;font-weight:700;font-size:15px;z-index:9;box-shadow:0 6px 24px rgba(0,0,0,.25)}
@@ -59,6 +65,8 @@ h2{font-family:'Anton',sans-serif;text-transform:uppercase;font-weight:400;font-
 .paket{background:#161616;border:1px solid #242424}
 .kontakt{padding-top:40px}
 .plutajuci{background:#e53935;color:#fff}
+.mapa{border:1px solid #333;color:#f4f4f4}
+.mapa.aktivna{background:#e53935;border-color:#e53935;color:#fff}
 @media(min-width:760px){.mreza{grid-template-columns:repeat(4,1fr);gap:22px 16px}}
 </style>
 </head><body>
@@ -74,7 +82,7 @@ h2{font-family:'Anton',sans-serif;text-transform:uppercase;font-weight:400;font-
 
 <section class="brendovi">
   <p class="oznaka">Snimao sam za</p>
-  <p class="traka"><a href="https://www.instagram.com/clubh2ozagreb/" target="_blank" rel="noopener">Club H2O</a> <span class="tocka">·</span> <a href="https://www.instagram.com/captain.joeee/" target="_blank" rel="noopener">Captain Joe</a> <span class="tocka">·</span> <a href="https://www.instagram.com/coralbeachclub_croatia/" target="_blank" rel="noopener">Coral Beach Club</a> <span class="tocka">·</span> <a href="https://www.instagram.com/glute_fit_gym/" target="_blank" rel="noopener">Glute Fit</a> <span class="tocka">·</span> <a href="https://www.instagram.com/makarana_bar/" target="_blank" rel="noopener">Makarana</a> <span class="tocka">·</span> <a href="https://www.instagram.com/konoba_pupo/" target="_blank" rel="noopener">Konoba Pupo</a></p>
+  <p class="traka"><a href="https://www.instagram.com/clubh2ozagreb/" target="_blank" rel="noopener">Club H2O</a> <span class="tocka">·</span> <a href="https://www.instagram.com/captain.joeee/" target="_blank" rel="noopener">Captain Joe</a> <span class="tocka">·</span> <a href="https://www.instagram.com/coralbeachclub_croatia/" target="_blank" rel="noopener">Coral Beach Club</a> <span class="tocka">·</span> <a href="https://www.instagram.com/glute_fit_gym/" target="_blank" rel="noopener">Glute Fit</a> <span class="tocka">·</span> <a href="https://www.instagram.com/makarana_bar/" target="_blank" rel="noopener">Makarana</a> <span class="tocka">·</span> <a href="https://www.instagram.com/konoba_pupo/" target="_blank" rel="noopener">Konoba Pupo</a> <span class="tocka">·</span> <a href="https://www.instagram.com/bartonipools/" target="_blank" rel="noopener">Bartoni Pools</a> <span class="tocka">·</span> <a href="https://www.instagram.com/topg_healthandtraining_club/" target="_blank" rel="noopener">Top G Health &amp; Training Club</a></p>
 </section>
 
 <section class="mjesta">
@@ -84,8 +92,9 @@ h2{font-family:'Anton',sans-serif;text-transform:uppercase;font-weight:400;font-
 
 <section id="radovi" class="radovi">
   <h2>Radovi</h2>
+  <div class="mape"><button class="mapa aktivna" data-kat="klubovi">Klubovi i eventi <span>4</span></button><button class="mapa" data-kat="turizam">Turizam i restorani <span>5</span></button><button class="mapa" data-kat="fitness">Fitness <span>2</span></button></div>
   <div class="mreza">
-      <figure class="kartica">
+      <figure class="kartica" data-kat="klubovi">
         <div class="okvir">
           <video muted loop playsinline preload="none" poster="videi/h2o-otvaranje.jpg" data-src="videi/h2o-otvaranje.mp4"></video>
           <button class="zvuk" aria-label="Zvuk">🔇</button>
@@ -96,73 +105,7 @@ h2{font-family:'Anton',sans-serif;text-transform:uppercase;font-weight:400;font-
           <a class="handle" href="https://www.instagram.com/clubh2ozagreb/" target="_blank" rel="noopener">@clubh2ozagreb</a>
         </figcaption>
       </figure>
-      <figure class="kartica">
-        <div class="okvir">
-          <video muted loop playsinline preload="none" poster="videi/joe.jpg" data-src="videi/joe.mp4"></video>
-          <button class="zvuk" aria-label="Zvuk">🔇</button>
-        </div>
-        <figcaption>
-          <a class="brend" href="https://www.instagram.com/captain.joeee/" target="_blank" rel="noopener">Captain Joe</a>
-          <span class="opis">Dubrovnik s mora</span>
-          <a class="handle" href="https://www.instagram.com/captain.joeee/" target="_blank" rel="noopener">@captain.joeee</a>
-        </figcaption>
-      </figure>
-      <figure class="kartica">
-        <div class="okvir">
-          <video muted loop playsinline preload="none" poster="videi/coral.jpg" data-src="videi/coral.mp4"></video>
-          <button class="zvuk" aria-label="Zvuk">🔇</button>
-        </div>
-        <figcaption>
-          <a class="brend" href="https://www.instagram.com/coralbeachclub_croatia/" target="_blank" rel="noopener">Coral Beach Club</a>
-          <span class="opis">Dan na plaži</span>
-          <a class="handle" href="https://www.instagram.com/coralbeachclub_croatia/" target="_blank" rel="noopener">@coralbeachclub_croatia</a>
-        </figcaption>
-      </figure>
-      <figure class="kartica">
-        <div class="okvir">
-          <video muted loop playsinline preload="none" poster="videi/grupni-trening.jpg" data-src="videi/grupni-trening.mp4"></video>
-          <button class="zvuk" aria-label="Zvuk">🔇</button>
-        </div>
-        <figcaption>
-          <a class="brend" href="https://www.instagram.com/glute_fit_gym/" target="_blank" rel="noopener">Glute Fit</a>
-          <span class="opis">Grupni trening</span>
-          <a class="handle" href="https://www.instagram.com/glute_fit_gym/" target="_blank" rel="noopener">@glute_fit_gym</a>
-        </figcaption>
-      </figure>
-      <figure class="kartica">
-        <div class="okvir">
-          <video muted loop playsinline preload="none" poster="videi/pupo-brod.jpg" data-src="videi/pupo-brod.mp4"></video>
-          <button class="zvuk" aria-label="Zvuk">🔇</button>
-        </div>
-        <figcaption>
-          <a class="brend" href="https://www.instagram.com/konoba_pupo/" target="_blank" rel="noopener">Konoba Pupo</a>
-          <span class="opis">Od broda do večere</span>
-          <a class="handle" href="https://www.instagram.com/konoba_pupo/" target="_blank" rel="noopener">@konoba_pupo</a>
-        </figcaption>
-      </figure>
-      <figure class="kartica">
-        <div class="okvir">
-          <video muted loop playsinline preload="none" poster="videi/makarana.jpg" data-src="videi/makarana.mp4"></video>
-          <button class="zvuk" aria-label="Zvuk">🔇</button>
-        </div>
-        <figcaption>
-          <a class="brend" href="https://www.instagram.com/makarana_bar/" target="_blank" rel="noopener">Makarana</a>
-          <span class="opis">Zatvaranje sezone</span>
-          <a class="handle" href="https://www.instagram.com/makarana_bar/" target="_blank" rel="noopener">@makarana_bar</a>
-        </figcaption>
-      </figure>
-      <figure class="kartica">
-        <div class="okvir">
-          <video muted loop playsinline preload="none" poster="videi/bond.jpg" data-src="videi/bond.mp4"></video>
-          <button class="zvuk" aria-label="Zvuk">🔇</button>
-        </div>
-        <figcaption>
-          <a class="brend" href="https://www.instagram.com/captain.joeee/" target="_blank" rel="noopener">Captain Joe</a>
-          <span class="opis">Gliser Bond 007</span>
-          <a class="handle" href="https://www.instagram.com/captain.joeee/" target="_blank" rel="noopener">@captain.joeee</a>
-        </figcaption>
-      </figure>
-      <figure class="kartica">
+      <figure class="kartica" data-kat="klubovi">
         <div class="okvir">
           <video muted loop playsinline preload="none" poster="videi/h2o-prognoza.jpg" data-src="videi/h2o-prognoza.mp4"></video>
           <button class="zvuk" aria-label="Zvuk">🔇</button>
@@ -173,7 +116,73 @@ h2{font-family:'Anton',sans-serif;text-transform:uppercase;font-weight:400;font-
           <a class="handle" href="https://www.instagram.com/clubh2ozagreb/" target="_blank" rel="noopener">@clubh2ozagreb</a>
         </figcaption>
       </figure>
-      <figure class="kartica">
+      <figure class="kartica" data-kat="klubovi">
+        <div class="okvir">
+          <video muted loop playsinline preload="none" poster="videi/makarana.jpg" data-src="videi/makarana.mp4"></video>
+          <button class="zvuk" aria-label="Zvuk">🔇</button>
+        </div>
+        <figcaption>
+          <a class="brend" href="https://www.instagram.com/makarana_bar/" target="_blank" rel="noopener">Makarana</a>
+          <span class="opis">Zatvaranje sezone</span>
+          <a class="handle" href="https://www.instagram.com/makarana_bar/" target="_blank" rel="noopener">@makarana_bar</a>
+        </figcaption>
+      </figure>
+      <figure class="kartica" data-kat="klubovi">
+        <div class="okvir">
+          <video muted loop playsinline preload="none" poster="videi/bria.jpg" data-src="videi/bria.mp4"></video>
+          <button class="zvuk" aria-label="Zvuk">🔇</button>
+        </div>
+        <figcaption>
+          <a class="brend" href="https://www.instagram.com/clubh2ozagreb/" target="_blank" rel="noopener">Club H2O</a>
+          <span class="opis">Rezervacije preko aplikacije Bria</span>
+          <a class="handle" href="https://www.instagram.com/clubh2ozagreb/" target="_blank" rel="noopener">@clubh2ozagreb</a>
+        </figcaption>
+      </figure>
+      <figure class="kartica" data-kat="turizam" hidden>
+        <div class="okvir">
+          <video muted loop playsinline preload="none" poster="videi/joe.jpg" data-src="videi/joe.mp4"></video>
+          <button class="zvuk" aria-label="Zvuk">🔇</button>
+        </div>
+        <figcaption>
+          <a class="brend" href="https://www.instagram.com/captain.joeee/" target="_blank" rel="noopener">Captain Joe</a>
+          <span class="opis">Dubrovnik s mora</span>
+          <a class="handle" href="https://www.instagram.com/captain.joeee/" target="_blank" rel="noopener">@captain.joeee</a>
+        </figcaption>
+      </figure>
+      <figure class="kartica" data-kat="turizam" hidden>
+        <div class="okvir">
+          <video muted loop playsinline preload="none" poster="videi/coral.jpg" data-src="videi/coral.mp4"></video>
+          <button class="zvuk" aria-label="Zvuk">🔇</button>
+        </div>
+        <figcaption>
+          <a class="brend" href="https://www.instagram.com/coralbeachclub_croatia/" target="_blank" rel="noopener">Coral Beach Club</a>
+          <span class="opis">Dan na plaži</span>
+          <a class="handle" href="https://www.instagram.com/coralbeachclub_croatia/" target="_blank" rel="noopener">@coralbeachclub_croatia</a>
+        </figcaption>
+      </figure>
+      <figure class="kartica" data-kat="turizam" hidden>
+        <div class="okvir">
+          <video muted loop playsinline preload="none" poster="videi/bond.jpg" data-src="videi/bond.mp4"></video>
+          <button class="zvuk" aria-label="Zvuk">🔇</button>
+        </div>
+        <figcaption>
+          <a class="brend" href="https://www.instagram.com/captain.joeee/" target="_blank" rel="noopener">Captain Joe</a>
+          <span class="opis">Gliser Bond 007</span>
+          <a class="handle" href="https://www.instagram.com/captain.joeee/" target="_blank" rel="noopener">@captain.joeee</a>
+        </figcaption>
+      </figure>
+      <figure class="kartica" data-kat="turizam" hidden>
+        <div class="okvir">
+          <video muted loop playsinline preload="none" poster="videi/pupo-brod.jpg" data-src="videi/pupo-brod.mp4"></video>
+          <button class="zvuk" aria-label="Zvuk">🔇</button>
+        </div>
+        <figcaption>
+          <a class="brend" href="https://www.instagram.com/konoba_pupo/" target="_blank" rel="noopener">Konoba Pupo</a>
+          <span class="opis">Od broda do večere</span>
+          <a class="handle" href="https://www.instagram.com/konoba_pupo/" target="_blank" rel="noopener">@konoba_pupo</a>
+        </figcaption>
+      </figure>
+      <figure class="kartica" data-kat="turizam" hidden>
         <div class="okvir">
           <video muted loop playsinline preload="none" poster="videi/pupo-taverna.jpg" data-src="videi/pupo-taverna.mp4"></video>
           <button class="zvuk" aria-label="Zvuk">🔇</button>
@@ -184,7 +193,18 @@ h2{font-family:'Anton',sans-serif;text-transform:uppercase;font-weight:400;font-
           <a class="handle" href="https://www.instagram.com/konoba_pupo/" target="_blank" rel="noopener">@konoba_pupo</a>
         </figcaption>
       </figure>
-      <figure class="kartica">
+      <figure class="kartica" data-kat="fitness" hidden>
+        <div class="okvir">
+          <video muted loop playsinline preload="none" poster="videi/grupni-trening.jpg" data-src="videi/grupni-trening.mp4"></video>
+          <button class="zvuk" aria-label="Zvuk">🔇</button>
+        </div>
+        <figcaption>
+          <a class="brend" href="https://www.instagram.com/glute_fit_gym/" target="_blank" rel="noopener">Glute Fit</a>
+          <span class="opis">Grupni trening</span>
+          <a class="handle" href="https://www.instagram.com/glute_fit_gym/" target="_blank" rel="noopener">@glute_fit_gym</a>
+        </figcaption>
+      </figure>
+      <figure class="kartica" data-kat="fitness" hidden>
         <div class="okvir">
           <video muted loop playsinline preload="none" poster="videi/glute-fit.jpg" data-src="videi/glute-fit.mp4"></video>
           <button class="zvuk" aria-label="Zvuk">🔇</button>
@@ -193,17 +213,6 @@ h2{font-family:'Anton',sans-serif;text-transform:uppercase;font-weight:400;font-
           <a class="brend" href="https://www.instagram.com/glute_fit_gym/" target="_blank" rel="noopener">Glute Fit</a>
           <span class="opis">Trening u parku</span>
           <a class="handle" href="https://www.instagram.com/glute_fit_gym/" target="_blank" rel="noopener">@glute_fit_gym</a>
-        </figcaption>
-      </figure>
-      <figure class="kartica">
-        <div class="okvir">
-          <video muted loop playsinline preload="none" poster="videi/bria.jpg" data-src="videi/bria.mp4"></video>
-          <button class="zvuk" aria-label="Zvuk">🔇</button>
-        </div>
-        <figcaption>
-          <a class="brend" href="https://www.instagram.com/clubh2ozagreb/" target="_blank" rel="noopener">Club H2O</a>
-          <span class="opis">Rezervacije preko aplikacije Bria</span>
-          <a class="handle" href="https://www.instagram.com/clubh2ozagreb/" target="_blank" rel="noopener">@clubh2ozagreb</a>
         </figcaption>
       </figure>
   </div>
@@ -221,8 +230,9 @@ h2{font-family:'Anton',sans-serif;text-transform:uppercase;font-weight:400;font-
 
 <section id="kontakt" class="kontakt">
   <h2>Kontakt</h2>
-  <a class="gumb glavni" href="https://wa.me/385992039530?text=Pozdrav%2C%20prou%C4%8Dio%20sam%20va%C5%A1u%20stranicu%20i%20zainteresiran%20sam%20za%20ponudu.%20Zainteresiran%20sam%20da%20%C4%8Dujem%20kako%20se%20kre%C4%87u%20ponude%20jednokratnih%20i%20dugoro%C4%8Dnih%20suradnji." target="_blank" rel="noopener">WhatsApp</a>
-  <p class="linkovi"><a href="mailto:korajacantonio@gmail.com">korajacantonio@gmail.com</a></p>
+  <p class="poziv">Želite čuti kakvu bih ponudu složio za vaš brend? Javite mi se ovdje.</p>
+  <a class="gumb glavni" href="https://wa.me/385992039530?text=Pozdrav%2C%20prou%C4%8Dio%20sam%20va%C5%A1u%20stranicu%20i%20zainteresiran%20sam%20za%20ponudu.%20Zainteresiran%20sam%20da%20%C4%8Dujem%20kako%20se%20kre%C4%87u%20ponude%20jednokratnih%20i%20dugoro%C4%8Dnih%20suradnji." target="_blank" rel="noopener">Pošalji poruku na WhatsApp</a>
+  <p class="linkovi">ili na e-mail <a href="mailto:korajacantonio@gmail.com">korajacantonio@gmail.com</a></p>
 </section>
 
 <a class="plutajuci" href="https://wa.me/385992039530?text=Pozdrav%2C%20prou%C4%8Dio%20sam%20va%C5%A1u%20stranicu%20i%20zainteresiran%20sam%20za%20ponudu.%20Zainteresiran%20sam%20da%20%C4%8Dujem%20kako%20se%20kre%C4%87u%20ponude%20jednokratnih%20i%20dugoro%C4%8Dnih%20suradnji." target="_blank" rel="noopener">Pošalji upit</a>
@@ -236,6 +246,15 @@ const io = new IntersectionObserver(ul => ul.forEach(x => {
   else v.pause();
 }), {threshold: 0.5});
 videi.forEach(v => io.observe(v));
+document.querySelectorAll('.mapa').forEach(g => g.addEventListener('click', () => {
+  document.querySelectorAll('.mapa').forEach(o => o.classList.toggle('aktivna', o === g));
+  document.querySelectorAll('.kartica').forEach(k => {
+    const skrij = k.dataset.kat !== g.dataset.kat;
+    k.hidden = skrij;
+    if (skrij) { const v = k.querySelector('video'); v.pause(); v.muted = true; k.querySelector('.zvuk').textContent = '🔇'; }
+  });
+  const m = document.querySelector('.mreza'); if (m.scrollLeft) m.scrollLeft = 0;
+}));
 document.querySelectorAll('.kartica').forEach(k => {
   const v = k.querySelector('video'), b = k.querySelector('.zvuk');
   const prebaci = () => {
