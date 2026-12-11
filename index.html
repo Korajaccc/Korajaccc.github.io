@@ -43,9 +43,10 @@ figcaption a{text-decoration:none}
 footer{text-align:center;font-size:12px;opacity:.5;padding:30px 0 90px}
 .paket{transition:border-color .6s,box-shadow .6s,background-color .6s,transform .6s}
 .paket h3{transition:color .6s}
-@media(min-width:760px){.paketi{grid-template-columns:repeat(3,1fr)}.plutajuci{display:none}
-  .paket:nth-child(2){transition-delay:.18s}.paket:nth-child(3){transition-delay:.36s}
-  .paket:nth-child(2) h3{transition-delay:.18s}.paket:nth-child(3) h3{transition-delay:.36s}}
+.traka a{display:inline-block;transition:color .35s,transform .35s,text-shadow .35s}
+.mapa{transition:background-color .3s,border-color .3s,color .3s,transform .3s,box-shadow .3s}
+.gumb{transition:transform .3s,box-shadow .3s,border-color .3s}
+@media(min-width:760px){.paketi{grid-template-columns:repeat(3,1fr)}.plutajuci{display:none}}
 
 body{background:#0b0b0b;color:#f4f4f4;font-family:'Inter',system-ui,sans-serif}
 .hero{padding-top:70px;padding-bottom:50px}
@@ -57,7 +58,7 @@ h1{font-family:'Anton',sans-serif;text-transform:uppercase;font-weight:400;font-
 .brendovi{padding-top:10px;padding-bottom:40px;border-top:1px solid #222}
 .oznaka{text-transform:uppercase;letter-spacing:.16em;font-size:11px;opacity:.5;margin:24px 0 10px}
 .traka{font-family:'Anton',sans-serif;text-transform:uppercase;font-size:clamp(22px,5.5vw,34px);line-height:1.35}
-.traka a{text-decoration:none}.traka a:hover{color:#e53935}
+.traka a{text-decoration:none}
 .tocka{color:#e53935}
 .mjesta{padding-bottom:30px}.mjesta .oznaka{margin-top:0}
 .mjesta li{border:1px solid #2c2c2c;background:#141414}
@@ -70,6 +71,14 @@ h2{font-family:'Anton',sans-serif;text-transform:uppercase;font-weight:400;font-
 .paket{background:#161616;border:1px solid #242424}
 .paket.upaljen{border-color:#e53935;background-color:#1c1313;box-shadow:0 0 0 1px #e53935,0 12px 44px rgba(229,57,53,.28);transform:translateY(-3px)}
 .paket.upaljen h3{color:#e53935}
+@media(hover:hover){
+  .paket:hover{border-color:#e53935;background-color:#1c1313;box-shadow:0 0 0 1px #e53935,0 12px 44px rgba(229,57,53,.28);transform:translateY(-3px)}
+  .paket:hover h3{color:#e53935}
+  .traka a:hover{color:#e53935;transform:translateY(-4px);text-shadow:0 6px 18px rgba(229,57,53,.45)}
+  .mapa:hover{border-color:#e53935;transform:translateY(-2px);box-shadow:0 6px 20px rgba(229,57,53,.3)}
+  .mapa:not(.aktivna):hover{background:rgba(229,57,53,.14)}
+  .gumb:hover{transform:translateY(-2px);border-color:#e53935;box-shadow:0 8px 24px rgba(229,57,53,.3)}
+}
 .kontakt{padding-top:40px}
 .plutajuci{background:#e53935;color:#fff}
 .mapa{border:1px solid #333;color:#f4f4f4}
@@ -94,7 +103,7 @@ h2{font-family:'Anton',sans-serif;text-transform:uppercase;font-weight:400;font-
 
 <section id="radovi" class="radovi">
   <h2>Radovi</h2>
-  <div class="mape"><button class="mapa aktivna" data-kat="klubovi">Klubovi i eventi <span>4</span></button><button class="mapa" data-kat="turizam">Turizam i restorani <span>8</span></button><button class="mapa" data-kat="usluge">Usluge i proizvodi <span>1</span></button><button class="mapa" data-kat="fitness">Fitness <span>3</span></button></div>
+  <div class="mape"><button class="mapa aktivna" data-kat="klubovi">Klubovi i eventi <span>4</span></button><button class="mapa" data-kat="turizam">Turizam i restorani <span>8</span></button><button class="mapa" data-kat="usluge">Usluge i proizvodi <span>3</span></button><button class="mapa" data-kat="fitness">Fitness <span>3</span></button></div>
   <div class="mreza">
       <figure class="kartica" data-kat="klubovi">
         <div class="okvir">
@@ -239,6 +248,28 @@ h2{font-family:'Anton',sans-serif;text-transform:uppercase;font-weight:400;font-
           <a class="handle" href="https://www.instagram.com/bartonipools/" target="_blank" rel="noopener">@bartonipools</a>
         </figcaption>
       </figure>
+      <figure class="kartica" data-kat="usluge" hidden>
+        <div class="okvir">
+          <video muted loop playsinline preload="none" poster="videi/bartoni-otocac.jpg" data-src="videi/bartoni-otocac.mp4"></video>
+          <button class="zvuk" aria-label="Zvuk">🔇</button>
+        </div>
+        <figcaption>
+          <a class="brend" href="https://www.instagram.com/bartonipools/" target="_blank" rel="noopener">Bartoni Pools</a>
+          <span class="opis">Montaža bazena u Otočcu</span>
+          <a class="handle" href="https://www.instagram.com/bartonipools/" target="_blank" rel="noopener">@bartonipools</a>
+        </figcaption>
+      </figure>
+      <figure class="kartica" data-kat="usluge" hidden>
+        <div class="okvir">
+          <video muted loop playsinline preload="none" poster="videi/bartoni-dan.jpg" data-src="videi/bartoni-dan.mp4"></video>
+          <button class="zvuk" aria-label="Zvuk">🔇</button>
+        </div>
+        <figcaption>
+          <a class="brend" href="https://www.instagram.com/bartonipools/" target="_blank" rel="noopener">Bartoni Pools</a>
+          <span class="opis">Dan uz bazen</span>
+          <a class="handle" href="https://www.instagram.com/bartonipools/" target="_blank" rel="noopener">@bartonipools</a>
+        </figcaption>
+      </figure>
       <figure class="kartica" data-kat="fitness" hidden>
         <div class="okvir">
           <video muted loop playsinline preload="none" poster="videi/topg-kalorije.jpg" data-src="videi/topg-kalorije.mp4"></video>
@@ -304,7 +335,7 @@ const io = new IntersectionObserver(ul => ul.forEach(x => {
   else v.pause();
 }), {threshold: 0.5});
 videi.forEach(v => io.observe(v));
-// prozorčići suradnje: na mobitelu se pali onaj koji je na sredini ekrana, na računalu sva tri redom
+// prozorčići suradnje: na mobitelu se pali onaj koji je na sredini ekrana, na računalu onaj preko kojeg je miš (CSS :hover)
 const paketi = [...document.querySelectorAll('.paket')];
 let ceka = false;
 function osvijetli() {
@@ -315,9 +346,11 @@ function osvijetli() {
     if (m < d) { d = m; naj = r.top; } });
   paketi.forEach(k => k.classList.toggle('upaljen', d < innerHeight * 0.3 && Math.abs(k.getBoundingClientRect().top - naj) < 2));
 }
-addEventListener('scroll', () => { if (!ceka) { ceka = true; requestAnimationFrame(osvijetli); } }, {passive: true});
-addEventListener('resize', osvijetli);
-osvijetli();
+if (!matchMedia('(hover: hover)').matches) {
+  addEventListener('scroll', () => { if (!ceka) { ceka = true; requestAnimationFrame(osvijetli); } }, {passive: true});
+  addEventListener('resize', osvijetli);
+  osvijetli();
+}
 document.querySelectorAll('.mapa').forEach(g => g.addEventListener('click', () => {
   document.querySelectorAll('.mapa').forEach(o => o.classList.toggle('aktivna', o === g));
   document.querySelectorAll('.kartica').forEach(k => {
